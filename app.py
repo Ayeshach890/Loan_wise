@@ -1,3 +1,4 @@
+
 import streamlit as st
 import pandas as pd
 
@@ -18,7 +19,92 @@ st.set_page_config(
 
 
 # =====================================================
-# 2. INITIAL DATA
+# 2. PROFESSIONAL DESIGN
+# =====================================================
+
+st.markdown("""
+<style>
+
+.stApp {
+    background: #0F172A;
+    color: #F8FAFC;
+}
+
+[data-testid="stSidebar"] {
+    background: #111827;
+}
+
+[data-testid="stSidebar"] * {
+    font-size: 13px !important;
+}
+
+.block-container {
+    padding-top: 1rem;
+    padding-bottom: 0.5rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    max-width: 100%;
+}
+
+h1 {
+    font-size: 25px !important;
+}
+
+h2 {
+    font-size: 21px !important;
+}
+
+h3 {
+    font-size: 17px !important;
+}
+
+p, label, span, li {
+    font-size: 13px !important;
+}
+
+[data-testid="stMetric"] {
+    background: #1E293B;
+    padding: 10px;
+    border: 1px solid #334155;
+    border-radius: 9px;
+}
+
+[data-testid="stMetricValue"] {
+    font-size: 20px !important;
+}
+
+[data-testid="stMetricLabel"] {
+    font-size: 12px !important;
+}
+
+.stButton > button {
+    font-size: 13px !important;
+    padding: 5px 12px;
+    border-radius: 7px;
+}
+
+input, textarea {
+    font-size: 13px !important;
+}
+
+[data-testid="stDataFrame"] {
+    font-size: 12px;
+}
+
+div[data-testid="stVerticalBlock"] {
+    gap: 0.7rem;
+}
+
+hr {
+    border-color: #334155;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
+
+# =====================================================
+# 3. INITIAL DATA
 # =====================================================
 
 if "application" not in st.session_state:
@@ -59,7 +145,7 @@ analyzer = LoanMathematicalAnalyzer()
 
 
 # =====================================================
-# 3. NAVIGATION
+# 4. NAVIGATION
 # =====================================================
 
 screens = [
@@ -75,6 +161,7 @@ screens = [
     "Repayment & Receipts",
     "Bank Comparison"
 ]
+
 
 st.sidebar.markdown("# 🏦 LOAN WISE")
 st.sidebar.caption("Financial Analytics Suite")
@@ -93,8 +180,13 @@ st.sidebar.write(f"**Status:** {app.status}")
 st.sidebar.caption("Financial Analytics Project")
 
 
+st.title(selected)
+st.caption(f"Loan Wise | {app.app_id}")
+st.divider()
+
+
 # =====================================================
-# 4. COMMON CALCULATIONS
+# 5. COMMON CALCULATIONS
 # =====================================================
 
 emi = loan.calculate_emi()
@@ -114,10 +206,10 @@ else:
 
 
 # =====================================================
-# 5. EXECUTIVE OVERVIEW
+# 6. EXECUTIVE OVERVIEW
 # =====================================================
 
-if selected == "Executive Overview":
+if selected == screens[0]:
 
     st.subheader("Financial Overview")
 
@@ -129,10 +221,25 @@ if selected == "Executive Overview":
 
     c1, c2, c3, c4 = st.columns(4)
 
-    c1.metric("Loan Principal", f"PKR {loan.principal:,.0f}")
-    c2.metric("Monthly EMI", f"PKR {emi:,.2f}")
-    c3.metric("Total Interest", f"PKR {interest:,.2f}")
-    c4.metric("Application Status", app.status)
+    c1.metric(
+        "Loan Principal",
+        f"PKR {loan.principal:,.0f}"
+    )
+
+    c2.metric(
+        "Monthly EMI",
+        f"PKR {emi:,.2f}"
+    )
+
+    c3.metric(
+        "Total Interest",
+        f"PKR {interest:,.2f}"
+    )
+
+    c4.metric(
+        "Application Status",
+        app.status
+    )
 
     st.divider()
 
@@ -150,29 +257,55 @@ if selected == "Executive Overview":
     col1, col2 = st.columns(2)
 
     with col1:
+
         st.markdown("### Applicant")
+
         st.write(applicant.full_name)
-        st.write(f"Monthly Income: PKR {applicant.monthly_income:,.2f}")
-        st.write(f"Credit Score: {applicant.credit_score}")
+
+        st.write(
+            f"Monthly Income: PKR "
+            f"{applicant.monthly_income:,.2f}"
+        )
+
+        st.write(
+            f"Credit Score: {applicant.credit_score}"
+        )
 
     with col2:
+
         st.markdown("### Loan Summary")
+
         st.write(f"Tenure: {loan.months} months")
-        st.write(f"Annual Rate: {loan.annual_rate * 100:.2f}%")
-        st.write(f"Total Payable: PKR {total:,.2f}")
+
+        st.write(
+            f"Annual Rate: "
+            f"{loan.annual_rate * 100:.2f}%"
+        )
+
+        st.write(
+            f"Total Payable: PKR {total:,.2f}"
+        )
 
 
 # =====================================================
-# 6. APPLICANT & ELIGIBILITY
+# 7. APPLICANT & ELIGIBILITY
 # =====================================================
 
-elif selected == "Applicant & Eligibility":
+elif selected == screens[1]:
 
     st.subheader("Applicant Profile")
 
     with st.form("applicant_form"):
 
-        name = st.text_input("Full Name", applicant.full_name)
+        name = st.text_input(
+            "Full Name",
+            applicant.full_name
+        )
+
+        cnic = st.text_input(
+            "CNIC (13 digits)",
+            applicant.cnic
+        )
 
         income = st.number_input(
             "Monthly Income (PKR)",
@@ -206,13 +339,19 @@ elif selected == "Applicant & Eligibility":
         if submitted:
 
             if not name.strip():
+
                 st.error("Applicant name is required.")
 
             elif income <= 0:
-                st.error("Monthly income must be greater than zero.")
+
+                st.error(
+                    "Monthly income must be greater than zero."
+                )
 
             else:
+
                 applicant.full_name = name.strip()
+                applicant.cnic = cnic.strip()
                 applicant.monthly_income = income
                 applicant.monthly_expenses = expenses
                 applicant.existing_debt = debt
@@ -221,7 +360,9 @@ elif selected == "Applicant & Eligibility":
                 st.session_state.risk_assessed = False
                 st.session_state.insights_reviewed = False
 
-                st.success("Applicant profile saved.")
+                st.success(
+                    "Applicant profile saved."
+                )
 
                 eligible, message = app.is_eligible()
 
@@ -234,24 +375,22 @@ elif selected == "Applicant & Eligibility":
 
     st.subheader("Affordability Analysis")
 
-    c1, c2 = st.columns(2)
-
-    c1.metric(
+    st.metric(
         "Disposable Income",
         f"PKR {applicant.disposable_income():,.2f}"
     )
 
-    c2.metric(
+    st.metric(
         "Proposed Monthly EMI",
         f"PKR {emi:,.2f}"
     )
 
 
 # =====================================================
-# 7. EMI & LOAN SIMULATOR
+# 8. EMI & LOAN SIMULATOR
 # =====================================================
 
-elif selected == "EMI & Loan Simulator":
+elif selected == screens[2]:
 
     st.subheader("Loan Parameters")
 
@@ -288,7 +427,10 @@ elif selected == "EMI & Loan Simulator":
             st.session_state.risk_assessed = False
             st.session_state.insights_reviewed = False
 
-            st.success("Loan simulation updated successfully.")
+            st.success(
+                "Loan simulation updated successfully."
+            )
+
             st.rerun()
 
     with col2:
@@ -297,9 +439,20 @@ elif selected == "EMI & Loan Simulator":
 
         st.markdown("### Simulation Results")
 
-        st.metric("Monthly EMI", f"PKR {current_emi:,.2f}")
-        st.metric("Total Interest", f"PKR {loan.total_interest():,.2f}")
-        st.metric("Total Payable", f"PKR {loan.total_payable():,.2f}")
+        st.metric(
+            "Monthly EMI",
+            f"PKR {current_emi:,.2f}"
+        )
+
+        st.metric(
+            "Total Interest",
+            f"PKR {loan.total_interest():,.2f}"
+        )
+
+        st.metric(
+            "Total Payable",
+            f"PKR {loan.total_payable():,.2f}"
+        )
 
     st.divider()
 
@@ -313,16 +466,29 @@ elif selected == "EMI & Loan Simulator":
     )
 
     comparison = analyzer.compare_discrete_vs_continuous(
-        loan, years
+        loan,
+        years
     )
 
     comparison_df = pd.DataFrame(
         [
-            ["Monthly", comparison["monthly_compounding"]],
-            ["Daily", comparison["daily_compounding"]],
-            ["Continuous", comparison["continuous_limit"]]
+            [
+                "Monthly",
+                comparison["monthly_compounding"]
+            ],
+            [
+                "Daily",
+                comparison["daily_compounding"]
+            ],
+            [
+                "Continuous",
+                comparison["continuous_limit"]
+            ]
         ],
-        columns=["Compounding Method", "Future Value (PKR)"]
+        columns=[
+            "Compounding Method",
+            "Future Value (PKR)"
+        ]
     )
 
     st.dataframe(
@@ -333,10 +499,10 @@ elif selected == "EMI & Loan Simulator":
 
 
 # =====================================================
-# 8. AMORTIZATION SCHEDULE
+# 9. AMORTIZATION SCHEDULE
 # =====================================================
 
-elif selected == "Amortization Schedule":
+elif selected == screens[3]:
 
     st.subheader("Monthly Amortization Schedule")
 
@@ -376,17 +542,20 @@ elif selected == "Amortization Schedule":
 
 
 # =====================================================
-# 9. NUMERICAL & MATHEMATICAL LAB
+# 10. NUMERICAL & MATHEMATICAL LAB
 # =====================================================
 
-elif selected == "Numerical & Math Lab":
+elif selected == screens[4]:
 
     st.subheader("Mathematical Analysis Lab")
 
-    mono = analyzer.verify_monotonic_decrease(schedule)
+    mono = analyzer.verify_monotonic_decrease(
+        schedule
+    )
 
     bounded = analyzer.verify_boundedness(
-        schedule, loan.principal
+        schedule,
+        loan.principal
     )
 
     implied = analyzer.solve_implied_annual_rate(
@@ -396,7 +565,8 @@ elif selected == "Numerical & Math Lab":
     )
 
     comparison = analyzer.compare_discrete_vs_continuous(
-        loan, 2
+        loan,
+        2
     )
 
     c1, c2 = st.columns(2)
@@ -449,10 +619,10 @@ elif selected == "Numerical & Math Lab":
 
 
 # =====================================================
-# 10. CREDIT RISK ANALYSIS
+# 11. CREDIT RISK ANALYSIS
 # =====================================================
 
-elif selected == "Credit Risk Analysis":
+elif selected == screens[5]:
 
     st.subheader("Credit Risk Assessment")
 
@@ -472,7 +642,7 @@ elif selected == "Credit Risk Analysis":
 
     c2.metric(
         "Monthly Income",
-        f"PKR {monthly_income:,.0f}"
+        f"PKR {applicant.monthly_income:,.2f}"
     )
 
     c3.metric(
@@ -485,24 +655,38 @@ elif selected == "Credit Risk Analysis":
     st.markdown("### Risk Evaluation")
 
     if applicant.credit_score >= 750 and debt_ratio <= 30:
+
         risk = "Low"
-        explanation = "Strong credit score and manageable debt obligations."
+        explanation = (
+            "Strong credit score and manageable debt obligations."
+        )
 
     elif applicant.credit_score >= 650 and debt_ratio <= 40:
+
         risk = "Moderate"
-        explanation = "Applicant has a reasonable credit profile with some financial obligations."
+        explanation = (
+            "Applicant has a reasonable credit profile "
+            "with some financial obligations."
+        )
 
     else:
+
         risk = "High"
-        explanation = "Credit score or debt obligations indicate increased financial risk."
+        explanation = (
+            "Credit score or debt obligations indicate "
+            "increased financial risk."
+        )
 
     if risk == "Low":
+
         st.success("Risk Category: LOW")
 
     elif risk == "Moderate":
+
         st.warning("Risk Category: MODERATE")
 
     else:
+
         st.error("Risk Category: HIGH")
 
     st.write(explanation)
@@ -545,10 +729,10 @@ elif selected == "Credit Risk Analysis":
 
 
 # =====================================================
-# 11. FINANCIAL INSIGHTS
+# 12. FINANCIAL INSIGHTS
 # =====================================================
 
-elif selected == "Financial Insights":
+elif selected == screens[6]:
 
     st.subheader("Financial Performance & Insights")
 
@@ -565,7 +749,7 @@ elif selected == "Financial Insights":
 
     c1.metric(
         "Monthly Income",
-        f"PKR {monthly_income:,.2f}"
+        f"PKR {applicant.monthly_income:,.2f}"
     )
 
     c2.metric(
@@ -589,7 +773,7 @@ elif selected == "Financial Insights":
             "Proposed EMI": emi,
             "Remaining Income": max(
                 0,
-                monthly_income
+                applicant.monthly_income
                 - applicant.monthly_expenses
                 - applicant.existing_debt
                 - emi
@@ -686,10 +870,10 @@ elif selected == "Financial Insights":
 
 
 # =====================================================
-# 12. TERMS & APR DISCLOSURE
+# 13. TERMS & APR DISCLOSURE
 # =====================================================
 
-elif selected == "Terms & APR Disclosure":
+elif selected == screens[7]:
 
     st.subheader("APR Disclosure & Loan Agreement")
 
@@ -722,16 +906,19 @@ elif selected == "Terms & APR Disclosure":
         app.terms_accepted = accepted
 
         if accepted:
+
             st.success("Agreement accepted.")
+
         else:
+
             st.info("Agreement not accepted.")
 
 
 # =====================================================
-# 13. APPLICATION WORKFLOW
+# 14. APPLICATION WORKFLOW
 # =====================================================
 
-elif selected == "Application Workflow":
+elif selected == screens[8]:
 
     st.subheader("Application Readiness & Workflow")
 
@@ -781,10 +968,16 @@ elif selected == "Application Workflow":
     for title, status, detail in checks:
 
         if status:
-            st.success(f"✓ {title}: {detail}")
+
+            st.success(
+                f"✓ {title}: {detail}"
+            )
 
         else:
-            st.warning(f"○ {title}: {detail}")
+
+            st.warning(
+                f"○ {title}: {detail}"
+            )
 
     approved = all(
         item[1] for item in checks
@@ -814,10 +1007,10 @@ elif selected == "Application Workflow":
 
 
 # =====================================================
-# 14. REPAYMENT & RECEIPTS
+# 15. REPAYMENT & RECEIPTS
 # =====================================================
 
-elif selected == "Repayment & Receipts":
+elif selected == screens[9]:
 
     st.subheader("Repayment Management")
 
@@ -868,7 +1061,9 @@ elif selected == "Repayment & Receipts":
                 "Amount Paid": receipt.amount_paid
             })
 
-        receipt_df = pd.DataFrame(receipt_data)
+        receipt_df = pd.DataFrame(
+            receipt_data
+        )
 
         st.dataframe(
             receipt_df,
@@ -885,7 +1080,9 @@ elif selected == "Repayment & Receipts":
 
     else:
 
-        st.info("No payments recorded yet.")
+        st.info(
+            "No payments recorded yet."
+        )
 
     st.divider()
 
@@ -893,7 +1090,9 @@ elif selected == "Repayment & Receipts":
 
     if paid >= total_months:
 
-        st.success("All installments have been paid.")
+        st.success(
+            "All installments have been paid."
+        )
 
     elif app.status != "Approved":
 
@@ -903,21 +1102,31 @@ elif selected == "Repayment & Receipts":
 
     else:
 
-        st.write(f"Next Installment: {paid + 1}")
+        st.write(
+            f"Next Installment: {paid + 1}"
+        )
 
-        if st.button("Pay Next Installment & Generate Receipt"):
+        if st.button(
+            "Pay Next Installment & Generate Receipt"
+        ):
 
             receipt = app.pay_next_installment()
 
             if receipt is None:
 
-                st.success("All installments have been paid.")
+                st.success(
+                    "All installments have been paid."
+                )
 
             else:
 
-                st.success("Payment recorded successfully!")
+                st.success(
+                    "Payment recorded successfully!"
+                )
 
-                st.write(f"Receipt ID: {receipt.receipt_id}")
+                st.write(
+                    f"Receipt ID: {receipt.receipt_id}"
+                )
 
                 st.write(
                     f"Amount: PKR {receipt.amount_paid:,.2f}"
@@ -927,10 +1136,10 @@ elif selected == "Repayment & Receipts":
 
 
 # =====================================================
-# 15. BANK COMPARISON
+# 16. BANK COMPARISON
 # =====================================================
 
-elif selected == "Bank Comparison":
+elif selected == screens[10]:
 
     st.subheader("🏦 Bank Loan Comparison")
 
@@ -1023,7 +1232,9 @@ elif selected == "Bank Comparison":
             key="comparison_months"
         )
 
-    def calculate_bank_emi(principal, monthly_rate, months):
+    def calculate_bank_emi(principal, annual_rate, months):
+
+        monthly_rate = annual_rate / 12
 
         if monthly_rate == 0:
             return principal / months
@@ -1034,11 +1245,16 @@ elif selected == "Bank Comparison":
             principal * monthly_rate * factor
         ) / (factor - 1)
 
-    if st.button("Compare Banks", use_container_width=True):
+    if st.button(
+        "Compare Banks",
+        use_container_width=True
+    ):
 
         if not bank_a.strip() or not bank_b.strip():
 
-            st.error("Please enter both bank names.")
+            st.error(
+                "Please enter both bank names."
+            )
 
         else:
 
@@ -1179,7 +1395,7 @@ elif selected == "Bank Comparison":
 
 
 # =====================================================
-# 16. FOOTER
+# 17. FOOTER
 # =====================================================
 
 st.divider()
