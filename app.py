@@ -76,7 +76,7 @@ st.markdown("""
 .stApp h1,
 .stApp h2,
 .stApp h3 {
-    color: #26364F !important;
+    color: #color: #26364F; !important;
 }
 
 /* Metric numbers */
