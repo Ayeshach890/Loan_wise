@@ -22,85 +22,155 @@ st.set_page_config(
 # 2. PROFESSIONAL DESIGN
 # =====================================================
 
+
 st.markdown("""
 <style>
 
+/* MAIN BACKGROUND */
 .stApp {
-    background: #0F172A;
-    color: #F8FAFC;
+    background: #F4F7FC;
+    color: #172B4D;
 }
 
+/* MAIN CONTENT */
+.block-container {
+    padding-top: 1.5rem;
+    padding-bottom: 1rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    max-width: 1450px;
+}
+
+/* SIDEBAR */
 [data-testid="stSidebar"] {
-    background: #111827;
+    background: #EAF1FB;
+    border-right: 1px solid #D6E2F2;
 }
 
 [data-testid="stSidebar"] * {
-    font-size: 13px !important;
+    color: #173B70;
+    font-size: 13px;
 }
 
-.block-container {
-    padding-top: 1rem;
-    padding-bottom: 0.5rem;
-    padding-left: 2rem;
-    padding-right: 2rem;
-    max-width: 100%;
+[data-testid="stSidebar"] h1 {
+    color: #164B8C;
+    font-size: 25px !important;
+    font-weight: 800;
+}
+
+/* HEADINGS */
+h1, h2, h3 {
+    color: #173B70 !important;
+    font-weight: 700 !important;
 }
 
 h1 {
-    font-size: 25px !important;
+    font-size: 28px !important;
 }
 
 h2 {
-    font-size: 21px !important;
+    font-size: 22px !important;
 }
 
 h3 {
     font-size: 17px !important;
 }
 
-p, label, span, li {
+/* NORMAL TEXT */
+p, label, li {
+    color: #425875;
     font-size: 13px !important;
 }
 
+/* METRIC CARDS */
 [data-testid="stMetric"] {
-    background: #1E293B;
-    padding: 10px;
-    border: 1px solid #334155;
-    border-radius: 9px;
-}
-
-[data-testid="stMetricValue"] {
-    font-size: 20px !important;
+    background: #FFFFFF;
+    border: 1px solid #DCE7F5;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(30, 70, 120, 0.05);
 }
 
 [data-testid="stMetricLabel"] {
+    color: #55708F !important;
     font-size: 12px !important;
 }
 
-.stButton > button {
+[data-testid="stMetricValue"] {
+    color: #164B8C !important;
+    font-size: 22px !important;
+    font-weight: 750;
+}
+
+/* BUTTONS */
+.stButton > button,
+.stDownloadButton > button {
+    background: #2463A6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover {
+    background: #164B8C;
+    color: white;
+    border: none;
+}
+
+/* INPUT FIELDS */
+input, textarea {
+    border-radius: 7px !important;
     font-size: 13px !important;
-    padding: 5px 12px;
+}
+
+/* DATA TABLES */
+[data-testid="stDataFrame"] {
+    background: white;
+    border: 1px solid #DCE7F5;
+    border-radius: 9px;
+}
+
+/* SELECT BOX */
+[data-baseweb="select"] > div {
     border-radius: 7px;
 }
 
-input, textarea {
-    font-size: 13px !important;
+/* ALERTS */
+[data-testid="stAlert"] {
+    border-radius: 9px;
 }
 
-[data-testid="stDataFrame"] {
-    font-size: 12px;
+/* DIVIDERS */
+hr {
+    border-color: #D8E4F2;
 }
 
+/* FORM */
+[data-testid="stForm"] {
+    background: #FFFFFF;
+    padding: 16px;
+    border: 1px solid #DFE8F4;
+    border-radius: 12px;
+}
+
+/* RADIO NAVIGATION */
+[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    font-weight: 500;
+}
+
+/* SPACING */
 div[data-testid="stVerticalBlock"] {
     gap: 0.7rem;
 }
 
-hr {
-    border-color: #334155;
-}
-
 </style>
 """, unsafe_allow_html=True)
+
 
 
 # =====================================================
