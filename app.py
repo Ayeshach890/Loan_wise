@@ -22,7 +22,6 @@ st.set_page_config(
 # 2. PROFESSIONAL DESIGN SYSTEM
 # =====================================================
 
-st.markdown("""
 if selected == "Landing Page":
 
     st.markdown("""
