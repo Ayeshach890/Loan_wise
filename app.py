@@ -342,27 +342,59 @@ def money(value):
 # 6. LANDING PAGE
 # =====================================================
 
+
 if selected == "Welcome":
 
     st.markdown("""
-    <div class="hero">
+    <div style="
+        background: linear-gradient(120deg, #EAF2FF, #FFFFFF);
+        padding: 65px 45px;
+        border-radius: 20px;
+        border: 1px solid #D8E5FA;
+        margin-top: 15px;
+    ">
 
-        <div class="hero-tag">
+        <div style="
+            color: #315DA8;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        ">
             FINANCIAL ANALYTICS PROJECT
         </div>
 
-        <h1>🏦 LOAN WISE</h1>
+        <h1 style="
+            color: #173B78 !important;
+            font-size: 48px !important;
+            margin-top: 20px;
+        ">
+            🏦 LOAN WISE
+        </h1>
 
-        <h3>Smart Loan Analysis & Decision Intelligence</h3>
+        <h3 style="
+            color: #5274AC !important;
+            font-size: 22px !important;
+        ">
+            Smart Loan Analysis & Decision Intelligence
+        </h3>
 
-        <p>
+        <p style="
+            color: #475569;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 750px;
+        ">
             Welcome to Loan Wise, a financial analytics
             platform designed to simplify loan evaluation,
             EMI simulation, mathematical analysis and
             intelligent financial decision-making.
         </p>
 
-        <p>
+        <p style="
+            color: #475569;
+            font-size: 15px;
+            line-height: 1.8;
+        ">
             Explore financial calculations, evaluate loan
             affordability, compare banking costs and
             understand repayment structures through
@@ -378,11 +410,9 @@ if selected == "Welcome":
         "🚀 Start Your Financial Analysis",
         use_container_width=True
     ):
-
         st.session_state.nav = "Executive Overview"
         st.rerun()
 
-    st.write("")
     st.write("")
 
     st.subheader("Explore Loan Wise")
@@ -390,44 +420,16 @@ if selected == "Welcome":
     c1, c2, c3 = st.columns(3)
 
     with c1:
-
-        st.markdown("""
-        <div class="feature-card">
-            <h3>📊 Financial Analytics</h3>
-            <p>
-                Explore loan performance, financial
-                indicators and interactive charts.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
+        st.info("📊 Financial Analytics\n\nExplore loan performance and financial indicators.")
 
     with c2:
-
-        st.markdown("""
-        <div class="feature-card">
-            <h3>🧮 Mathematical Modeling</h3>
-            <p>
-                Understand EMI, interest rates,
-                amortization and compounding.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
+        st.info("🧮 Mathematical Modeling\n\nUnderstand EMI, interest rates and compounding.")
 
     with c3:
+        st.info("💡 Decision Intelligence\n\nAnalyze affordability and compare loan scenarios.")
 
-        st.markdown("""
-        <div class="feature-card">
-            <h3>💡 Decision Intelligence</h3>
-            <p>
-                Analyze affordability, compare
-                scenarios and evaluate loan costs.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
-
-    st.write("")
     st.caption(
-        "LOAN WISE | Financial Analytics | Academic Demonstration"
+        "LOAN WISE | Financial Analytics | Academic Project"
     )
 
 
@@ -842,6 +844,52 @@ elif selected == "Amortization Schedule":
     st.bar_chart(
         trend.set_index("Month")
     )
+
+/* FIX APPLICATION TEXT VISIBILITY */
+
+.stApp,
+.stApp p,
+.stApp label,
+.stApp span,
+.stApp li {
+    color: #26364F;
+}
+
+/* METRIC NUMBERS */
+
+[data-testid="stMetricValue"],
+[data-testid="stMetricValue"] * {
+    color: #173B78 !important;
+}
+
+/* METRIC LABELS */
+
+[data-testid="stMetricLabel"],
+[data-testid="stMetricLabel"] * {
+    color: #64748B !important;
+}
+
+/* INPUT VALUES */
+
+.stApp input,
+.stApp textarea {
+    color: #173B78 !important;
+    background-color: #FFFFFF !important;
+}
+
+/* TABLE TEXT */
+
+[data-testid="stDataFrame"] {
+    color: #26364F !important;
+}
+
+/* HEADINGS */
+
+.stApp h1,
+.stApp h2,
+.stApp h3 {
+    color: #173B78;
+}
 
 
 # =====================================================
