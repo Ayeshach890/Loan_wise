@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 
@@ -19,191 +18,84 @@ st.set_page_config(
 
 
 # =====================================================
-# 2. PROFESSIONAL WHITE & BLUE DESIGN
+# 2. PROFESSIONAL DESIGN
 # =====================================================
 
 st.markdown("""
 <style>
 
 .stApp {
-    background: #F4F7FC;
-    color: #172B4D;
-}
-
-.block-container {
-    padding-top: 1.5rem;
-    padding-bottom: 1rem;
-    padding-left: 2rem;
-    padding-right: 2rem;
-    max-width: 1450px;
+    background: #0F172A;
+    color: #F8FAFC;
 }
 
 [data-testid="stSidebar"] {
-    background: #EAF1FB;
-    border-right: 1px solid #D6E2F2;
+    background: #111827;
 }
 
 [data-testid="stSidebar"] * {
-    color: #173B70;
     font-size: 13px !important;
 }
 
-[data-testid="stSidebar"] h1 {
-    color: #164B8C;
-    font-size: 25px !important;
-    font-weight: 800;
-}
-
-h1, h2, h3 {
-    color: #173B70 !important;
-    font-weight: 700 !important;
+.block-container {
+    padding-top: 1rem;
+    padding-bottom: 0.5rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    max-width: 100%;
 }
 
 h1 {
-    font-size: 28px !important;
+    font-size: 25px !important;
 }
 
 h2 {
-    font-size: 22px !important;
+    font-size: 21px !important;
 }
 
 h3 {
     font-size: 17px !important;
 }
 
-p, label, li {
-    color: #425875;
+p, label, span, li {
     font-size: 13px !important;
 }
 
 [data-testid="stMetric"] {
-    background: #FFFFFF;
-    border: 1px solid #DCE7F5;
-    border-radius: 12px;
-    padding: 15px;
-    box-shadow: 0 2px 8px rgba(30,70,120,0.05);
-}
-
-[data-testid="stMetricLabel"] {
-    color: #55708F !important;
-    font-size: 12px !important;
+    background: #1E293B;
+    padding: 10px;
+    border: 1px solid #334155;
+    border-radius: 9px;
 }
 
 [data-testid="stMetricValue"] {
-    color: #164B8C !important;
-    font-size: 21px !important;
-    font-weight: 750;
+    font-size: 20px !important;
 }
 
-.stButton > button,
-.stDownloadButton > button {
-    background: #2463A6;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 7px 16px;
-    font-size: 13px;
-    font-weight: 600;
+[data-testid="stMetricLabel"] {
+    font-size: 12px !important;
 }
 
-.stButton > button:hover,
-.stDownloadButton > button:hover {
-    background: #164B8C;
-    color: white;
-    border: none;
+.stButton > button {
+    font-size: 13px !important;
+    padding: 5px 12px;
+    border-radius: 7px;
 }
 
 input, textarea {
-    border-radius: 7px !important;
     font-size: 13px !important;
 }
 
 [data-testid="stDataFrame"] {
-    background: white;
-    border: 1px solid #DCE7F5;
-    border-radius: 9px;
-}
-
-[data-testid="stAlert"] {
-    border-radius: 9px;
-}
-
-[data-testid="stForm"] {
-    background: white;
-    padding: 16px;
-    border: 1px solid #DFE8F4;
-    border-radius: 12px;
-}
-
-hr {
-    border-color: #D8E4F2;
+    font-size: 12px;
 }
 
 div[data-testid="stVerticalBlock"] {
     gap: 0.7rem;
 }
 
-/* LANDING PAGE */
-
-.hero {
-    background: linear-gradient(120deg, #E7F0FF, #FFFFFF);
-    border: 1px solid #D5E5FA;
-    border-radius: 22px;
-    padding: 55px 30px;
-    text-align: center;
-    margin-top: 20px;
-    box-shadow: 0 8px 25px rgba(30,70,120,0.06);
-}
-
-.hero-title {
-    color: #164B8C;
-    font-size: 48px;
-    font-weight: 850;
-    letter-spacing: 2px;
-}
-
-.hero-subtitle {
-    color: #315F91;
-    font-size: 20px;
-    font-weight: 600;
-    margin-top: 12px;
-}
-
-.hero-description {
-    color: #526783;
-    font-size: 15px;
-    max-width: 680px;
-    margin: 22px auto;
-    line-height: 1.8;
-}
-
-.hero-tag {
-    color: #2463A6;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin-top: 25px;
-}
-
-.feature-card {
-    background: #FFFFFF;
-    border: 1px solid #DCE7F5;
-    border-radius: 13px;
-    padding: 22px 14px;
-    min-height: 125px;
-    text-align: center;
-    box-shadow: 0 3px 12px rgba(30,70,120,0.04);
-}
-
-.feature-card h3 {
-    color: #164B8C;
-    font-size: 17px;
-    margin-bottom: 8px;
-}
-
-.feature-card p {
-    color: #62758D;
-    font-size: 13px;
+hr {
+    border-color: #334155;
 }
 
 </style>
@@ -238,10 +130,6 @@ if "application" not in st.session_state:
     )
 
 
-if "show_dashboard" not in st.session_state:
-    st.session_state.show_dashboard = False
-
-
 app = st.session_state.application
 applicant = app.applicant
 loan = app.loan
@@ -250,106 +138,7 @@ analyzer = LoanMathematicalAnalyzer()
 
 
 # =====================================================
-# 4. LANDING PAGE
-# =====================================================
-
-if not st.session_state.show_dashboard:
-
-    st.markdown("""
-    <div class="hero">
-
-        <div class="hero-title">
-            🏦 LOAN WISE
-        </div>
-
-        <div class="hero-subtitle">
-            Smart Loan Analysis & Decision Intelligence
-        </div>
-
-        <div class="hero-description">
-            Welcome to Loan Wise, a financial analytics
-            platform designed to simplify loan evaluation,
-            EMI simulation, mathematical analysis and
-            intelligent financial decision-making.
-        </div>
-
-        <div class="hero-tag">
-            FINANCIAL ANALYTICS PROJECT
-        </div>
-
-    </div>
-    """, unsafe_allow_html=True)
-
-    st.write("")
-    st.write("")
-
-    st.markdown(
-        "<h3 style='text-align:center;color:#173B70;'>"
-        "Explore Our Financial Tools"
-        "</h3>",
-        unsafe_allow_html=True
-    )
-
-    st.write("")
-
-    f1, f2, f3 = st.columns(3)
-
-    with f1:
-        st.markdown("""
-        <div class="feature-card">
-            <h3>📊 Loan Analysis</h3>
-            <p>Evaluate loan affordability, eligibility
-            and financial position.</p>
-        </div>
-        """, unsafe_allow_html=True)
-
-    with f2:
-        st.markdown("""
-        <div class="feature-card">
-            <h3>💳 EMI Simulation</h3>
-            <p>Calculate monthly installments,
-            interest and repayment costs.</p>
-        </div>
-        """, unsafe_allow_html=True)
-
-    with f3:
-        st.markdown("""
-        <div class="feature-card">
-            <h3>🏦 Bank Comparison</h3>
-            <p>Compare estimated bank loan costs
-            and repayment options.</p>
-        </div>
-        """, unsafe_allow_html=True)
-
-    st.write("")
-    st.write("")
-
-    left, center, right = st.columns([1, 2, 1])
-
-    with center:
-
-        if st.button(
-            "EXPLORE LOAN WISE  →",
-            use_container_width=True,
-            type="primary"
-        ):
-
-            st.session_state.show_dashboard = True
-            st.rerun()
-
-    st.write("")
-    st.divider()
-
-    st.caption(
-        "LOAN WISE | Financial Analytics | "
-        "Academic Demonstration Project"
-    )
-
-    st.stop()
-
-
-# =====================================================
-# 5. NAVIGATION
+# 4. NAVIGATION
 # =====================================================
 
 screens = [
@@ -366,14 +155,10 @@ screens = [
     "Bank Comparison"
 ]
 
+
 st.sidebar.markdown("# 🏦 LOAN WISE")
 st.sidebar.caption("Financial Analytics Suite")
 st.sidebar.divider()
-
-if st.sidebar.button("← Home", use_container_width=True):
-
-    st.session_state.show_dashboard = False
-    st.rerun()
 
 selected = st.sidebar.radio(
     "NAVIGATION",
@@ -387,13 +172,14 @@ st.sidebar.write(f"**Reference:** {app.app_id}")
 st.sidebar.write(f"**Status:** {app.status}")
 st.sidebar.caption("Financial Analytics Project")
 
+
 st.title(selected)
 st.caption(f"Loan Wise | {app.app_id}")
 st.divider()
 
 
 # =====================================================
-# 6. COMMON CALCULATIONS
+# 5. COMMON CALCULATIONS
 # =====================================================
 
 emi = loan.calculate_emi()
@@ -403,7 +189,7 @@ schedule = loan.generate_schedule()
 
 
 # =====================================================
-# 7. EXECUTIVE OVERVIEW
+# 6. EXECUTIVE OVERVIEW
 # =====================================================
 
 if selected == screens[0]:
@@ -456,6 +242,7 @@ if selected == screens[0]:
     with col1:
 
         st.markdown("### Applicant")
+
         st.write(applicant.full_name)
 
         st.write(
@@ -484,7 +271,7 @@ if selected == screens[0]:
 
 
 # =====================================================
-# 8. APPLICANT & ELIGIBILITY
+# 7. APPLICANT & ELIGIBILITY
 # =====================================================
 
 elif selected == screens[1]:
@@ -555,7 +342,9 @@ elif selected == screens[1]:
 
                 applicant.kyc_verified = False
 
-                st.success("Applicant profile saved.")
+                st.success(
+                    "Applicant profile saved."
+                )
 
                 eligible, message = app.is_eligible()
 
@@ -580,7 +369,7 @@ elif selected == screens[1]:
 
 
 # =====================================================
-# 9. EMI & LOAN SIMULATOR
+# 8. EMI & LOAN SIMULATOR
 # =====================================================
 
 elif selected == screens[2]:
@@ -662,9 +451,18 @@ elif selected == screens[2]:
 
     comparison_df = pd.DataFrame(
         [
-            ["Monthly", comparison["monthly_compounding"]],
-            ["Daily", comparison["daily_compounding"]],
-            ["Continuous", comparison["continuous_limit"]]
+            [
+                "Monthly",
+                comparison["monthly_compounding"]
+            ],
+            [
+                "Daily",
+                comparison["daily_compounding"]
+            ],
+            [
+                "Continuous",
+                comparison["continuous_limit"]
+            ]
         ],
         columns=[
             "Compounding Method",
@@ -680,7 +478,7 @@ elif selected == screens[2]:
 
 
 # =====================================================
-# 10. AMORTIZATION SCHEDULE
+# 9. AMORTIZATION SCHEDULE
 # =====================================================
 
 elif selected == screens[3]:
@@ -723,14 +521,16 @@ elif selected == screens[3]:
 
 
 # =====================================================
-# 11. NUMERICAL & MATHEMATICAL LAB
+# 10. NUMERICAL & MATHEMATICAL LAB
 # =====================================================
 
 elif selected == screens[4]:
 
     st.subheader("Mathematical Analysis Lab")
 
-    mono = analyzer.verify_monotonic_decrease(schedule)
+    mono = analyzer.verify_monotonic_decrease(
+        schedule
+    )
 
     bounded = analyzer.verify_boundedness(
         schedule,
@@ -798,14 +598,17 @@ elif selected == screens[4]:
 
 
 # =====================================================
-# 12. KYC VERIFICATION
+# 11. KYC VERIFICATION
 # =====================================================
 
 elif selected == screens[5]:
 
     st.subheader("Identity Verification Control")
 
-    st.write("Applicant:", applicant.full_name)
+    st.write(
+        "Applicant:",
+        applicant.full_name
+    )
 
     cnic = st.text_input(
         "Enter 13-digit CNIC",
@@ -824,7 +627,9 @@ elif selected == screens[5]:
             applicant.cnic = cnic
             applicant.kyc_verified = True
 
-            st.success("CNIC format check passed.")
+            st.success(
+                "CNIC format check passed."
+            )
 
         else:
 
@@ -841,7 +646,7 @@ elif selected == screens[5]:
 
 
 # =====================================================
-# 13. DOCUMENT VAULT
+# 12. DOCUMENT VAULT
 # =====================================================
 
 elif selected == screens[6]:
@@ -860,7 +665,9 @@ elif selected == screens[6]:
 
             if file.name not in applicant.documents_uploaded:
 
-                applicant.documents_uploaded.append(file.name)
+                applicant.documents_uploaded.append(
+                    file.name
+                )
 
     st.markdown("### Uploaded Documents")
 
@@ -871,11 +678,15 @@ elif selected == screens[6]:
             1
         ):
 
-            st.write(f"{i}. 📄 {document}")
+            st.write(
+                f"{i}. 📄 {document}"
+            )
 
     else:
 
-        st.info("No documents uploaded yet.")
+        st.info(
+            "No documents uploaded yet."
+        )
 
     st.caption(
         "Demo application: uploaded files are not stored "
@@ -884,7 +695,7 @@ elif selected == screens[6]:
 
 
 # =====================================================
-# 14. TERMS & APR DISCLOSURE
+# 13. TERMS & APR DISCLOSURE
 # =====================================================
 
 elif selected == screens[7]:
@@ -920,13 +731,16 @@ elif selected == screens[7]:
         app.terms_accepted = accepted
 
         if accepted:
+
             st.success("Agreement accepted.")
+
         else:
+
             st.info("Agreement not accepted.")
 
 
 # =====================================================
-# 15. APPLICATION WORKFLOW
+# 14. APPLICATION WORKFLOW
 # =====================================================
 
 elif selected == screens[8]:
@@ -977,21 +791,38 @@ elif selected == screens[8]:
     for title, status, detail in checks:
 
         if status:
-            st.success(f"✓ {title}: {detail}")
+
+            st.success(
+                f"✓ {title}: {detail}"
+            )
+
         else:
-            st.warning(f"○ {title}: {detail}")
 
-    approved = all(item[1] for item in checks)
+            st.warning(
+                f"○ {title}: {detail}"
+            )
 
-    app.status = "Approved" if approved else "In Review"
+    approved = all(
+        item[1] for item in checks
+    )
+
+    app.status = (
+        "Approved"
+        if approved
+        else "In Review"
+    )
 
     if approved:
 
-        st.success("APPLICATION STATUS: APPROVED")
+        st.success(
+            "APPLICATION STATUS: APPROVED"
+        )
 
     else:
 
-        st.warning("APPLICATION STATUS: IN REVIEW")
+        st.warning(
+            "APPLICATION STATUS: IN REVIEW"
+        )
 
         st.info(
             "Complete all pending requirements to proceed."
@@ -999,7 +830,7 @@ elif selected == screens[8]:
 
 
 # =====================================================
-# 16. REPAYMENT & RECEIPTS
+# 15. REPAYMENT & RECEIPTS
 # =====================================================
 
 elif selected == screens[9]:
@@ -1007,6 +838,7 @@ elif selected == screens[9]:
     st.subheader("Repayment Management")
 
     paid = len(app.receipts)
+
     total_months = int(loan.months)
 
     c1, c2, c3 = st.columns(3)
@@ -1028,7 +860,9 @@ elif selected == screens[9]:
 
     progress = paid / max(total_months, 1)
 
-    st.progress(min(max(progress, 0.0), 1.0))
+    st.progress(
+        min(max(progress, 0.0), 1.0)
+    )
 
     st.write(
         f"Repayment Progress: {progress * 100:.1f}%"
@@ -1050,7 +884,9 @@ elif selected == screens[9]:
                 "Amount Paid": receipt.amount_paid
             })
 
-        receipt_df = pd.DataFrame(receipt_data)
+        receipt_df = pd.DataFrame(
+            receipt_data
+        )
 
         st.dataframe(
             receipt_df,
@@ -1067,7 +903,9 @@ elif selected == screens[9]:
 
     else:
 
-        st.info("No payments recorded yet.")
+        st.info(
+            "No payments recorded yet."
+        )
 
     st.divider()
 
@@ -1075,7 +913,9 @@ elif selected == screens[9]:
 
     if paid >= total_months:
 
-        st.success("All installments have been paid.")
+        st.success(
+            "All installments have been paid."
+        )
 
     elif app.status != "Approved":
 
@@ -1085,21 +925,31 @@ elif selected == screens[9]:
 
     else:
 
-        st.write(f"Next Installment: {paid + 1}")
+        st.write(
+            f"Next Installment: {paid + 1}"
+        )
 
-        if st.button("Pay Next Installment & Generate Receipt"):
+        if st.button(
+            "Pay Next Installment & Generate Receipt"
+        ):
 
             receipt = app.pay_next_installment()
 
             if receipt is None:
 
-                st.success("All installments have been paid.")
+                st.success(
+                    "All installments have been paid."
+                )
 
             else:
 
-                st.success("Payment recorded successfully!")
+                st.success(
+                    "Payment recorded successfully!"
+                )
 
-                st.write(f"Receipt ID: {receipt.receipt_id}")
+                st.write(
+                    f"Receipt ID: {receipt.receipt_id}"
+                )
 
                 st.write(
                     f"Amount: PKR {receipt.amount_paid:,.2f}"
@@ -1109,7 +959,7 @@ elif selected == screens[9]:
 
 
 # =====================================================
-# 17. BANK COMPARISON
+# 16. BANK COMPARISON
 # =====================================================
 
 elif selected == screens[10]:
@@ -1218,15 +1068,19 @@ elif selected == screens[10]:
             principal * monthly_rate * factor
         ) / (factor - 1)
 
-    if st.button("Compare Banks", use_container_width=True):
+    if st.button(
+        "Compare Banks",
+        use_container_width=True
+    ):
 
         if not bank_a.strip() or not bank_b.strip():
 
-            st.error("Please enter both bank names.")
+            st.error(
+                "Please enter both bank names."
+            )
 
         else:
 
-            # Annual percentage converted to decimal
             emi_a = calculate_bank_emi(
                 comparison_principal,
                 rate_a / 100 / 12,
@@ -1364,7 +1218,7 @@ elif selected == screens[10]:
 
 
 # =====================================================
-# 18. FOOTER
+# 17. FOOTER
 # =====================================================
 
 st.divider()
