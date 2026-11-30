@@ -63,23 +63,49 @@ analyzer = LoanMathematicalAnalyzer()
 # 3. DESIGN SYSTEM
 # =====================================================
 
+
 st.markdown("""
 <style>
-/* Application text visibility */
+
+/* =================================
+   LOAN WISE - DESIGN SYSTEM
+================================= */
+
+/* Main application background */
 .stApp {
+    background-color: #F5F8FE;
+    color: #26364F;
+}
+
+/* Main content */
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+/* Headings */
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h4 {
+    color: #173B78 !important;
+}
+
+/* Normal text */
+.stApp p,
+.stApp label,
+.stApp li {
     color: #26364F !important;
 }
 
-.stApp p,
-.stApp label,
-.stApp li,
-.stApp h1,
-.stApp h2,
-.stApp h3 {
-    color: #color: #26364F; !important;
+/* Metric cards and values */
+[data-testid="stMetric"] {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE6F5;
+    border-radius: 12px;
+    padding: 15px;
 }
 
-/* Metric numbers */
 [data-testid="stMetricValue"],
 [data-testid="stMetricValue"] * {
     color: #173B78 !important;
@@ -90,202 +116,76 @@ st.markdown("""
     color: #64748B !important;
 }
 
-/* Input text */
+/* Input fields */
 .stApp input,
 .stApp textarea {
     color: #173B78 !important;
     background-color: #FFFFFF !important;
+    border: 1px solid #CBD8EA !important;
 }
 
-/* Table text */
+/* Select boxes */
+.stApp [data-baseweb="select"] {
+    background-color: #FFFFFF;
+}
+
+/* Buttons */
+.stApp button[kind="primary"] {
+    background-color: #2563EB !important;
+    color: #FFFFFF !important;
+    border: none;
+    border-radius: 8px;
+}
+
+.stApp button[kind="secondary"] {
+    color: #173B78 !important;
+    border: 1px solid #CBD8EA !important;
+}
+
+/* Dataframes and tables */
 [data-testid="stDataFrame"] {
-    color: #26364F !important;
-}
-/* MAIN APPLICATION */
-
-.stApp {
-    background-color: #F4F7FC;
-    color: #172554;
+    background-color: #FFFFFF;
 }
 
-.block-container {
-    padding-top: 1.5rem;
-    padding-bottom: 2rem;
-    max-width: 1450px;
-}
-
-/* SIDEBAR */
-
+/* Sidebar */
 [data-testid="stSidebar"] {
-    background: #101B36;
+    background-color: #173B78;
 }
 
 [data-testid="stSidebar"] * {
-    color: #F8FAFC !important;
+    color: #FFFFFF !important;
 }
 
-[data-testid="stSidebar"] hr {
-    border-color: #334155;
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] label {
-    font-size: 13px !important;
-}
-
-/* HEADINGS */
-
-h1 {
-    color: #14264B !important;
-    font-size: 29px !important;
-    font-weight: 750 !important;
-}
-
-h2 {
-    color: #1E3A8A !important;
-    font-size: 22px !important;
-}
-
-h3 {
-    color: #263E6B !important;
-    font-size: 17px !important;
-}
-
-p, label, li {
-    font-size: 13px;
-}
-
-/* METRIC CARDS */
-
-[data-testid="stMetric"] {
-    background: white;
-    border: 1px solid #E1E9F5;
-    border-radius: 13px;
-    padding: 16px;
-    box-shadow: 0 3px 12px rgba(30, 64, 120, 0.04);
-}
-
-[data-testid="stMetricLabel"] {
-    color: #64748B !important;
-    font-size: 12px !important;
-}
-
-[data-testid="stMetricValue"] {
-    color: #173B78 !important;
-    font-size: 23px !important;
-    font-weight: 700 !important;
-}
-
-/* INPUTS */
-
-.stTextInput input,
-.stNumberInput input,
-.stSelectbox div[data-baseweb="select"] {
-    background-color: white;
-    border-radius: 8px;
-}
-
-/* BUTTONS */
-
-.stButton > button {
-    background: #244E96;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 8px 18px;
-    font-weight: 600;
-}
-
-.stButton > button:hover {
-    background: #172F63;
-    color: white;
-    border: none;
-}
-
-/* TABLES */
-
-[data-testid="stDataFrame"] {
-    background: white;
+/* Alerts and information boxes */
+[data-testid="stAlert"] {
     border-radius: 10px;
 }
 
-/* DIVIDERS */
-
+/* Dividers */
 hr {
-    border-color: #DCE5F2;
+    border-color: #DCE6F5;
 }
 
-/* CUSTOM CARDS */
-
-.info-card {
-    background: white;
-    border: 1px solid #E1E9F5;
-    border-radius: 13px;
-    padding: 20px;
-    margin-bottom: 10px;
+/* Tabs */
+.stTabs [data-baseweb="tab"] {
+    color: #173B78 !important;
 }
 
-.info-card p {
-    color: #64748B;
+.stTabs [aria-selected="true"] {
+    color: #2563EB !important;
 }
 
-.hero {
-    background: linear-gradient(
-        120deg,
-        #101B36 0%,
-        #263C76 55%,
-        #7463B8 100%
-    );
-    padding: 65px 45px;
-    border-radius: 20px;
-    color: white;
-    text-align: left;
-    margin-top: 15px;
-}
-
-.hero h1 {
-    color: white !important;
-    font-size: 48px !important;
-    letter-spacing: 1px;
-}
-
-.hero h3 {
-    color: #DDD6FE !important;
-    font-size: 21px !important;
-}
-
-.hero p {
-    color: #E2E8F0;
-    font-size: 15px;
-    line-height: 1.8;
-    max-width: 700px;
-}
-
-.hero-tag {
-    color: #DDD6FE;
-    letter-spacing: 3px;
-    font-size: 11px;
-    font-weight: bold;
-}
-
-.feature-card {
-    background: white;
-    border: 1px solid #E1E9F5;
-    border-radius: 13px;
-    padding: 22px;
-    min-height: 145px;
-}
-
-.feature-card h3 {
-    color: #244E96;
-}
-
-.feature-card p {
-    color: #64748B;
-    line-height: 1.6;
+/* Expanders */
+[data-testid="stExpander"] {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE6F5;
+    border-radius: 10px;
 }
 
 </style>
 """, unsafe_allow_html=True)
+
+
 
 
 # =====================================================
