@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 
@@ -19,12 +18,7 @@ st.set_page_config(
 
 
 # =====================================================
-# 2. PROFESSIONAL DESIGN SYSTEM
-# =====================================================
-
-
-# =====================================================
-# 3. INITIAL DATA
+# 2. INITIAL DATA
 # =====================================================
 
 if "application" not in st.session_state:
@@ -65,11 +59,10 @@ analyzer = LoanMathematicalAnalyzer()
 
 
 # =====================================================
-# 4. NAVIGATION
+# 3. NAVIGATION
 # =====================================================
 
 screens = [
-    "Landing Page",
     "Executive Overview",
     "Applicant & Eligibility",
     "EMI & Loan Simulator",
@@ -101,7 +94,7 @@ st.sidebar.caption("Financial Analytics Project")
 
 
 # =====================================================
-# 5. COMMON CALCULATIONS
+# 4. COMMON CALCULATIONS
 # =====================================================
 
 emi = loan.calculate_emi()
@@ -121,107 +114,10 @@ else:
 
 
 # =====================================================
-# 6. LANDING PAGE
+# 5. EXECUTIVE OVERVIEW
 # =====================================================
 
-if selected == "Landing Page":
-
-    st.markdown("""
-    <div class="hero-box">
-
-        <div class="hero-title">
-            🏦 LOAN WISE
-        </div>
-
-        <div class="hero-subtitle">
-            Smart Loan Analysis & Decision Intelligence
-        </div>
-
-        <div class="hero-description">
-            Welcome to Loan Wise, a financial analytics
-            platform designed to simplify loan evaluation,
-            EMI simulation, mathematical analysis and
-            intelligent financial decision-making.
-
-            <br><br>
-
-            The platform combines financial mathematics,
-            loan modelling and analytical tools to support
-            informed lending decisions.
-        </div>
-
-        <div class="hero-tag">
-            FINANCIAL ANALYTICS PROJECT
-        </div>
-
-    </div>
-    """, unsafe_allow_html=True)
-
-    st.subheader("Explore Loan Wise")
-
-    col1, col2, col3 = st.columns(3)
-
-    with col1:
-        st.markdown("""
-        <div class="feature-card">
-            <div class="feature-title">
-                📊 Financial Analysis
-            </div>
-            <div class="feature-description">
-                Evaluate loan affordability, interest
-                costs and financial performance.
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
-
-    with col2:
-        st.markdown("""
-        <div class="feature-card">
-            <div class="feature-title">
-                🧮 Mathematical Modelling
-            </div>
-            <div class="feature-description">
-                Apply financial mathematics, EMI
-                calculations and amortization models.
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
-
-    with col3:
-        st.markdown("""
-        <div class="feature-card">
-            <div class="feature-title">
-                🏦 Loan Decision Intelligence
-            </div>
-            <div class="feature-description">
-                Analyze credit risk and compare
-                financial alternatives.
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
-
-    st.divider()
-
-    st.subheader("Platform Highlights")
-
-    c1, c2, c3, c4 = st.columns(4)
-
-    c1.metric("Loan Principal", f"PKR {loan.principal:,.0f}")
-    c2.metric("Monthly EMI", f"PKR {emi:,.2f}")
-    c3.metric("Interest Rate", f"{loan.annual_rate * 100:.2f}%")
-    c4.metric("Loan Tenure", f"{loan.months} Months")
-
-    st.info(
-        "Select a module from the left navigation panel "
-        "to explore the Loan Wise platform."
-    )
-
-
-# =====================================================
-# 7. EXECUTIVE OVERVIEW
-# =====================================================
-
-elif selected == "Executive Overview":
+if selected == "Executive Overview":
 
     st.subheader("Financial Overview")
 
@@ -267,7 +163,7 @@ elif selected == "Executive Overview":
 
 
 # =====================================================
-# 8. APPLICANT & ELIGIBILITY
+# 6. APPLICANT & ELIGIBILITY
 # =====================================================
 
 elif selected == "Applicant & Eligibility":
@@ -352,7 +248,7 @@ elif selected == "Applicant & Eligibility":
 
 
 # =====================================================
-# 9. EMI & LOAN SIMULATOR
+# 7. EMI & LOAN SIMULATOR
 # =====================================================
 
 elif selected == "EMI & Loan Simulator":
@@ -437,7 +333,7 @@ elif selected == "EMI & Loan Simulator":
 
 
 # =====================================================
-# 10. AMORTIZATION SCHEDULE
+# 8. AMORTIZATION SCHEDULE
 # =====================================================
 
 elif selected == "Amortization Schedule":
@@ -480,7 +376,7 @@ elif selected == "Amortization Schedule":
 
 
 # =====================================================
-# 11. NUMERICAL & MATHEMATICAL LAB
+# 9. NUMERICAL & MATHEMATICAL LAB
 # =====================================================
 
 elif selected == "Numerical & Math Lab":
@@ -553,7 +449,7 @@ elif selected == "Numerical & Math Lab":
 
 
 # =====================================================
-# 12. CREDIT RISK ANALYSIS
+# 10. CREDIT RISK ANALYSIS
 # =====================================================
 
 elif selected == "Credit Risk Analysis":
@@ -649,7 +545,7 @@ elif selected == "Credit Risk Analysis":
 
 
 # =====================================================
-# 13. FINANCIAL INSIGHTS
+# 11. FINANCIAL INSIGHTS
 # =====================================================
 
 elif selected == "Financial Insights":
@@ -790,7 +686,7 @@ elif selected == "Financial Insights":
 
 
 # =====================================================
-# 14. TERMS & APR DISCLOSURE
+# 12. TERMS & APR DISCLOSURE
 # =====================================================
 
 elif selected == "Terms & APR Disclosure":
@@ -832,7 +728,7 @@ elif selected == "Terms & APR Disclosure":
 
 
 # =====================================================
-# 15. APPLICATION WORKFLOW
+# 13. APPLICATION WORKFLOW
 # =====================================================
 
 elif selected == "Application Workflow":
@@ -918,7 +814,7 @@ elif selected == "Application Workflow":
 
 
 # =====================================================
-# 16. REPAYMENT & RECEIPTS
+# 14. REPAYMENT & RECEIPTS
 # =====================================================
 
 elif selected == "Repayment & Receipts":
@@ -1031,7 +927,7 @@ elif selected == "Repayment & Receipts":
 
 
 # =====================================================
-# 17. BANK COMPARISON
+# 15. BANK COMPARISON
 # =====================================================
 
 elif selected == "Bank Comparison":
@@ -1283,7 +1179,7 @@ elif selected == "Bank Comparison":
 
 
 # =====================================================
-# 18. FOOTER
+# 16. FOOTER
 # =====================================================
 
 st.divider()
