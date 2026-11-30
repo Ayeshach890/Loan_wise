@@ -22,38 +22,6 @@ st.set_page_config(
 # 2. PROFESSIONAL DESIGN SYSTEM
 # =====================================================
 
-if selected == "Landing Page":
-
-    st.markdown("""
-    <div class="hero-box">
-
-        <div class="hero-title">
-            🏦 LOAN WISE
-        </div>
-
-        <div class="hero-subtitle">
-            Smart Loan Analysis & Decision Intelligence
-        </div>
-
-        <div class="hero-description">
-            Welcome to Loan Wise, a financial analytics
-            platform designed to simplify loan evaluation,
-            EMI simulation, mathematical analysis and
-            intelligent financial decision-making.
-
-            <br><br>
-
-            The platform combines financial mathematics,
-            loan modelling and analytical tools to support
-            informed lending decisions.
-        </div>
-
-        <div class="hero-tag">
-            FINANCIAL ANALYTICS PROJECT
-        </div>
-
-    </div>
-    """, unsafe_allow_html=True)
 
 # =====================================================
 # 3. INITIAL DATA
