@@ -22,6 +22,10 @@ st.set_page_config(
 # 2. PROFESSIONAL DESIGN
 # =====================================================
 
+# =====================================================
+# 2. PROFESSIONAL DESIGN
+# =====================================================
+
 st.markdown("""
 <style>
 
@@ -94,3 +98,10 @@ input, textarea {
 div[data-testid="stVerticalBlock"] {
     gap: 0.7rem;
 }
+
+hr {
+    border-color: #334155;
+}
+
+</style>
+""", unsafe_allow_html=True)
