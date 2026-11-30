@@ -23,162 +23,38 @@ st.set_page_config(
 # =====================================================
 
 st.markdown("""
-<style>
+if selected == "Landing Page":
 
-.stApp {
-    background: #0F172A;
-    color: #F8FAFC;
-}
+    st.markdown("""
+    <div class="hero-box">
 
-[data-testid="stSidebar"] {
-    background: #111827;
-}
+        <div class="hero-title">
+            🏦 LOAN WISE
+        </div>
 
-[data-testid="stSidebar"] * {
-    font-size: 13px !important;
-    color: #F8FAFC;
-}
+        <div class="hero-subtitle">
+            Smart Loan Analysis & Decision Intelligence
+        </div>
 
-.block-container {
-    padding-top: 1rem;
-    padding-bottom: 0.5rem;
-    padding-left: 2rem;
-    padding-right: 2rem;
-    max-width: 100%;
-}
+        <div class="hero-description">
+            Welcome to Loan Wise, a financial analytics
+            platform designed to simplify loan evaluation,
+            EMI simulation, mathematical analysis and
+            intelligent financial decision-making.
 
-h1 {
-    font-size: 25px !important;
-    color: #F8FAFC !important;
-}
+            <br><br>
 
-h2 {
-    font-size: 21px !important;
-    color: #F8FAFC !important;
-}
+            The platform combines financial mathematics,
+            loan modelling and analytical tools to support
+            informed lending decisions.
+        </div>
 
-h3 {
-    font-size: 17px !important;
-    color: #F8FAFC !important;
-}
+        <div class="hero-tag">
+            FINANCIAL ANALYTICS PROJECT
+        </div>
 
-p, label, span, li {
-    font-size: 13px !important;
-}
-
-[data-testid="stMetric"] {
-    background: #1E293B;
-    padding: 10px;
-    border: 1px solid #334155;
-    border-radius: 9px;
-}
-
-[data-testid="stMetricValue"] {
-    font-size: 20px !important;
-    color: #F8FAFC !important;
-}
-
-[data-testid="stMetricLabel"] {
-    font-size: 12px !important;
-    color: #CBD5E1 !important;
-}
-
-.stButton > button {
-    font-size: 13px !important;
-    padding: 5px 12px;
-    border-radius: 7px;
-    background: #4F46E5;
-    color: white;
-    border: none;
-}
-
-.stButton > button:hover {
-    background: #6366F1;
-    color: white;
-}
-
-input, textarea {
-    font-size: 13px !important;
-}
-
-[data-testid="stDataFrame"] {
-    font-size: 12px;
-}
-
-div[data-testid="stVerticalBlock"] {
-    gap: 0.7rem;
-}
-
-hr {
-    border-color: #334155;
-}
-
-.hero-box {
-    background: linear-gradient(120deg, #111827, #1E293B);
-    border: 1px solid #334155;
-    border-radius: 16px;
-    padding: 45px 35px;
-    margin-top: 10px;
-    margin-bottom: 25px;
-}
-
-.hero-title {
-    color: #F8FAFC;
-    font-size: 43px;
-    font-weight: 800;
-    letter-spacing: 2px;
-}
-
-.hero-subtitle {
-    color: #818CF8;
-    font-size: 21px;
-    font-weight: 600;
-    margin-top: 12px;
-}
-
-.hero-description {
-    color: #CBD5E1;
-    font-size: 15px;
-    line-height: 1.9;
-    margin-top: 18px;
-    max-width: 750px;
-}
-
-.hero-tag {
-    display: inline-block;
-    color: #A5B4FC;
-    border: 1px solid #4F46E5;
-    padding: 8px 15px;
-    border-radius: 20px;
-    margin-top: 22px;
-    font-size: 11px;
-    letter-spacing: 1px;
-}
-
-.feature-card {
-    background: #1E293B;
-    border: 1px solid #334155;
-    padding: 20px;
-    border-radius: 12px;
-    min-height: 135px;
-}
-
-.feature-title {
-    color: #A5B4FC;
-    font-size: 16px;
-    font-weight: 700;
-    margin-bottom: 10px;
-}
-
-.feature-description {
-    color: #CBD5E1;
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-</style>
-""", unsafe_allow_html=True)
-
+    </div>
+    """, unsafe_allow_html=True)
 
 # =====================================================
 # 3. INITIAL DATA
