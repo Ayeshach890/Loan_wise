@@ -6,9 +6,9 @@ from models import Applicant, Loan, LoanApplication
 from analysis import LoanMathematicalAnalyzer
 
 
-# =========================================================
-# PAGE CONFIGURATION
-# =========================================================
+# =====================================================
+# 1. PAGE CONFIGURATION
+# =====================================================
 
 st.set_page_config(
     page_title="Loan Wise | Financial Analytics",
@@ -18,385 +18,175 @@ st.set_page_config(
 )
 
 
-# =========================================================
-# DESIGN SYSTEM - CSS
-# =========================================================
+# =====================================================
+# 2. PROFESSIONAL DESIGN SYSTEM
+# =====================================================
 
 st.markdown("""
 <style>
 
-/* MAIN APP */
 .stApp {
-    background-color: #F4F7FC;
-    color: #17233D;
-    font-family: 'Segoe UI', sans-serif;
+    background: #0F172A;
+    color: #F8FAFC;
 }
 
-/* GLOBAL TEXT VISIBILITY */
-html, body, [class*="css"] {
-    color: #17233D;
+[data-testid="stSidebar"] {
+    background: #111827;
 }
 
-p, label, span, li, small {
-    color: #263650;
+[data-testid="stSidebar"] * {
+    font-size: 13px !important;
+    color: #F8FAFC;
 }
 
-h1, h2, h3, h4, h5 {
-    color: #14213D !important;
-    font-weight: 700 !important;
+.block-container {
+    padding-top: 1rem;
+    padding-bottom: 0.5rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    max-width: 100%;
 }
 
-/* SIDEBAR */
-section[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #101B36 0%, #17294B 100%);
+h1 {
+    font-size: 25px !important;
+    color: #F8FAFC !important;
 }
 
-section[data-testid="stSidebar"] * {
-    color: #FFFFFF !important;
+h2 {
+    font-size: 21px !important;
+    color: #F8FAFC !important;
 }
 
-section[data-testid="stSidebar"] .stRadio label {
-    color: #FFFFFF !important;
-    font-weight: 500;
+h3 {
+    font-size: 17px !important;
+    color: #F8FAFC !important;
 }
 
-section[data-testid="stSidebar"] button {
-    background-color: #263B63 !important;
-    color: white !important;
-    border: 1px solid #435A83 !important;
+p, label, span, li {
+    font-size: 13px !important;
 }
 
-/* BUTTONS */
-.stButton > button {
-    background: #243B67;
-    color: #FFFFFF !important;
-    border: none;
-    border-radius: 9px;
-    padding: 0.55rem 1.2rem;
-    font-weight: 600;
-    transition: 0.2s;
-}
-
-.stButton > button:hover {
-    background: #405B91;
-    color: #FFFFFF !important;
-    border: none;
-}
-
-/* INPUTS */
-.stTextInput input,
-.stNumberInput input,
-.stTextArea textarea {
-    background-color: #FFFFFF !important;
-    color: #17233D !important;
-    border: 1px solid #CBD5E1 !important;
-    border-radius: 7px;
-}
-
-.stTextInput input::placeholder,
-.stTextArea textarea::placeholder {
-    color: #718096 !important;
-}
-
-.stSelectbox div[data-baseweb="select"] > div {
-    background-color: #FFFFFF !important;
-    color: #17233D !important;
-}
-
-.stSelectbox div[data-baseweb="select"] span {
-    color: #17233D !important;
-}
-
-.stNumberInput button {
-    color: #17233D !important;
-}
-
-/* RADIO AND CHECKBOX */
-.stRadio label,
-.stCheckbox label {
-    color: #263650 !important;
-}
-
-/* METRIC CARDS */
 [data-testid="stMetric"] {
-    background: #FFFFFF;
-    border: 1px solid #E0E7F0;
-    border-radius: 12px;
-    padding: 15px 17px;
-    box-shadow: 0 3px 12px rgba(20, 35, 65, 0.05);
-}
-
-[data-testid="stMetricLabel"] {
-    color: #52627A !important;
+    background: #1E293B;
+    padding: 10px;
+    border: 1px solid #334155;
+    border-radius: 9px;
 }
 
 [data-testid="stMetricValue"] {
-    color: #172B50 !important;
-    font-weight: 750 !important;
+    font-size: 20px !important;
+    color: #F8FAFC !important;
 }
 
-[data-testid="stMetricDelta"] {
-    color: #256D55 !important;
+[data-testid="stMetricLabel"] {
+    font-size: 12px !important;
+    color: #CBD5E1 !important;
 }
 
-/* DATAFRAME AND TABLE */
+.stButton > button {
+    font-size: 13px !important;
+    padding: 5px 12px;
+    border-radius: 7px;
+    background: #4F46E5;
+    color: white;
+    border: none;
+}
+
+.stButton > button:hover {
+    background: #6366F1;
+    color: white;
+}
+
+input, textarea {
+    font-size: 13px !important;
+}
+
 [data-testid="stDataFrame"] {
-    background: #FFFFFF;
-    border: 1px solid #DCE4EF;
-    border-radius: 10px;
+    font-size: 12px;
 }
 
-[data-testid="stTable"] {
-    color: #17233D !important;
+div[data-testid="stVerticalBlock"] {
+    gap: 0.7rem;
 }
 
-/* CARDS */
-.info-card {
-    background: #FFFFFF;
-    border: 1px solid #E0E7F0;
-    border-radius: 13px;
-    padding: 19px;
-    margin-bottom: 12px;
-    box-shadow: 0 3px 12px rgba(20, 35, 65, 0.04);
+hr {
+    border-color: #334155;
 }
 
-.info-card h3 {
-    color: #172B50 !important;
-    margin-top: 0;
-    font-size: 18px;
-}
-
-.info-card p {
-    color: #52627A !important;
-    margin-bottom: 4px;
-}
-
-.info-value {
-    color: #243B67 !important;
-    font-size: 23px;
-    font-weight: 700;
-}
-
-/* LANDING PAGE */
-.hero {
-    background: linear-gradient(125deg, #101B36 0%, #263D69 55%, #7463B8 100%);
-    border-radius: 22px;
-    padding: 65px 45px;
-    color: #FFFFFF !important;
-    margin-top: 12px;
-    margin-bottom: 28px;
-    box-shadow: 0 12px 35px rgba(16, 27, 54, 0.18);
+.hero-box {
+    background: linear-gradient(120deg, #111827, #1E293B);
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 45px 35px;
+    margin-top: 10px;
+    margin-bottom: 25px;
 }
 
 .hero-title {
-    color: #FFFFFF !important;
-    font-size: 48px;
+    color: #F8FAFC;
+    font-size: 43px;
     font-weight: 800;
-    letter-spacing: 1px;
-    margin-bottom: 8px;
+    letter-spacing: 2px;
 }
 
 .hero-subtitle {
-    color: #E0E7FF !important;
-    font-size: 22px;
+    color: #818CF8;
+    font-size: 21px;
     font-weight: 600;
-    margin-bottom: 22px;
+    margin-top: 12px;
 }
 
 .hero-description {
-    color: #F0F3FF !important;
-    font-size: 16px;
-    line-height: 1.8;
-    max-width: 720px;
+    color: #CBD5E1;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-top: 18px;
+    max-width: 750px;
 }
 
 .hero-tag {
     display: inline-block;
-    background: rgba(255,255,255,0.15);
-    border: 1px solid rgba(255,255,255,0.3);
-    color: #FFFFFF !important;
+    color: #A5B4FC;
+    border: 1px solid #4F46E5;
     padding: 8px 15px;
     border-radius: 20px;
-    font-size: 12px;
-    font-weight: 700;
+    margin-top: 22px;
+    font-size: 11px;
     letter-spacing: 1px;
-    margin-top: 18px;
 }
 
-/* FEATURE CARDS */
 .feature-card {
-    background: #FFFFFF;
-    border: 1px solid #E0E7F0;
-    border-radius: 13px;
+    background: #1E293B;
+    border: 1px solid #334155;
     padding: 20px;
-    min-height: 145px;
-    box-shadow: 0 3px 12px rgba(20, 35, 65, 0.04);
+    border-radius: 12px;
+    min-height: 135px;
 }
 
-.feature-card h3 {
-    color: #243B67 !important;
-    font-size: 17px;
-}
-
-.feature-card p {
-    color: #5B6B82 !important;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-/* SECTION LABEL */
-.section-label {
-    color: #52627A !important;
-    font-size: 12px;
+.feature-title {
+    color: #A5B4FC;
+    font-size: 16px;
     font-weight: 700;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-    margin-bottom: 5px;
+    margin-bottom: 10px;
 }
 
-/* STATUS */
-.status-good {
-    background: #E5F5EC;
-    color: #17643B !important;
-    padding: 10px 14px;
-    border-radius: 8px;
-    font-weight: 600;
-}
-
-.status-warning {
-    background: #FFF4DC;
-    color: #875A0A !important;
-    padding: 10px 14px;
-    border-radius: 8px;
-    font-weight: 600;
-}
-
-/* ALERTS */
-[data-testid="stAlert"] {
-    color: #17233D !important;
-}
-
-[data-testid="stAlert"] p {
-    color: #263650 !important;
-}
-
-/* TABS */
-button[data-baseweb="tab"] {
-    color: #263650 !important;
-}
-
-/* DIVIDER */
-hr {
-    border-color: #DCE4EF;
-}
-
-/* FOOTER */
-.footer {
-    text-align: center;
-    color: #718096 !important;
-    font-size: 12px;
-    padding: 25px 0 10px 0;
-}
-
-/* RESPONSIVE */
-@media (max-width: 768px) {
-    .hero {
-        padding: 35px 23px;
-    }
-
-    .hero-title {
-        font-size: 34px;
-    }
-
-    .hero-subtitle {
-        font-size: 18px;
-    }
+.feature-description {
+    color: #CBD5E1;
+    font-size: 13px;
+    line-height: 1.7;
 }
 
 </style>
 """, unsafe_allow_html=True)
 
 
-# =========================================================
-# HELPER FUNCTIONS
-# =========================================================
-
-def money(value):
-    return f"PKR {value:,.2f}"
-
-
-def calculate_emi(principal, annual_rate, months):
-    """Annual rate must be provided as a decimal, e.g. 0.14."""
-    if months <= 0:
-        return 0
-
-    monthly_rate = annual_rate / 12
-
-    if monthly_rate == 0:
-        return principal / months
-
-    return (
-        principal * monthly_rate * (1 + monthly_rate) ** months
-    ) / (
-        (1 + monthly_rate) ** months - 1
-    )
-
-
-def make_card(title, description, value=None):
-    value_html = ""
-    if value is not None:
-        value_html = f'<div class="info-value">{value}</div>'
-
-    st.markdown(
-        f"""
-        <div class="info-card">
-            <h3>{title}</h3>
-            <p>{description}</p>
-            {value_html}
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
-
-
-def get_schedule_dataframe(schedule):
-    rows = []
-
-    for item in schedule:
-        if isinstance(item, dict):
-            rows.append(item)
-        else:
-            rows.append({
-                "Month": getattr(item, "month", ""),
-                "Opening Balance": getattr(item, "opening_balance", 0),
-                "Payment": getattr(item, "payment", 0),
-                "Principal Paid": getattr(item, "principal_paid", 0),
-                "Interest Paid": getattr(item, "interest_paid", 0),
-                "Remaining Balance": getattr(item, "remaining_balance", 0)
-            })
-
-    return pd.DataFrame(rows)
-
-
-def get_receipts_dataframe(receipts):
-    rows = []
-
-    for receipt in receipts:
-        rows.append({
-            "Receipt ID": getattr(receipt, "receipt_id", ""),
-            "Month": getattr(receipt, "month_number", ""),
-            "Amount Paid": getattr(receipt, "amount_paid", 0)
-        })
-
-    return pd.DataFrame(rows)
-
-
-# =========================================================
-# SESSION STATE
-# =========================================================
+# =====================================================
+# 3. INITIAL DATA
+# =====================================================
 
 if "application" not in st.session_state:
-    demo_applicant = Applicant(
+
+    applicant = Applicant(
         full_name="Demo Applicant",
         cnic="",
         monthly_income=150000,
@@ -405,7 +195,7 @@ if "application" not in st.session_state:
         credit_score=700
     )
 
-    demo_loan = Loan(
+    loan = Loan(
         principal=500000,
         annual_rate=0.14,
         months=24
@@ -413,1417 +203,1249 @@ if "application" not in st.session_state:
 
     st.session_state.application = LoanApplication(
         app_id="LN-2026-001",
-        applicant=demo_applicant,
-        loan=demo_loan
+        applicant=applicant,
+        loan=loan
     )
 
-if "nav" not in st.session_state:
-    st.session_state.nav = "Welcome"
+if "risk_assessed" not in st.session_state:
+    st.session_state.risk_assessed = False
 
-if "scenario_results" not in st.session_state:
-    st.session_state.scenario_results = None
-
-if "bank_comparison_results" not in st.session_state:
-    st.session_state.bank_comparison_results = None
+if "insights_reviewed" not in st.session_state:
+    st.session_state.insights_reviewed = False
 
 
 app = st.session_state.application
 applicant = app.applicant
 loan = app.loan
 
-
-# =========================================================
-# COMMON FINANCIAL CALCULATIONS
-# =========================================================
-
-emi = calculate_emi(
-    loan.principal,
-    loan.annual_rate,
-    loan.months
-)
-
-total_payable = emi * loan.months
-total_interest = total_payable - loan.principal
-
-schedule = loan.generate_schedule()
-schedule_df = get_schedule_dataframe(schedule)
-
-monthly_income = applicant.monthly_income
-monthly_expenses = applicant.monthly_expenses
-existing_debt = applicant.existing_debt
-
-disposable_income = monthly_income - monthly_expenses - existing_debt
-
 analyzer = LoanMathematicalAnalyzer()
 
 
-# =========================================================
-# SIDEBAR NAVIGATION
-# =========================================================
-
-st.sidebar.markdown("""
-<div style="text-align:center; padding:15px 5px 20px 5px;">
-    <div style="font-size:35px;">🏦</div>
-    <div style="font-size:24px; font-weight:800; color:white;">
-        LOAN WISE
-    </div>
-    <div style="font-size:11px; color:#C6D2EA;">
-        FINANCIAL ANALYTICS PLATFORM
-    </div>
-</div>
-""", unsafe_allow_html=True)
-
-st.sidebar.markdown("---")
+# =====================================================
+# 4. NAVIGATION
+# =====================================================
 
 screens = [
-    "Welcome",
+    "Landing Page",
     "Executive Overview",
     "Applicant & Eligibility",
     "EMI & Loan Simulator",
     "Amortization Schedule",
     "Numerical & Math Lab",
-    "Loan Affordability Analysis",
-    "Financial Scenario Analysis",
+    "Credit Risk Analysis",
+    "Financial Insights",
     "Terms & APR Disclosure",
     "Application Workflow",
     "Repayment & Receipts",
     "Bank Comparison"
 ]
 
-selected_screen = st.sidebar.radio(
+st.sidebar.markdown("# 🏦 LOAN WISE")
+st.sidebar.caption("Financial Analytics Suite")
+st.sidebar.divider()
+
+selected = st.sidebar.radio(
     "NAVIGATION",
-    screens,
-    key="nav"
+    screens
 )
 
-st.sidebar.markdown("---")
+st.sidebar.divider()
 
 st.sidebar.markdown("### Application Details")
-st.sidebar.caption(f"Application ID: {app.app_id}")
-st.sidebar.caption(f"Applicant: {applicant.full_name}")
-
-st.sidebar.markdown("---")
-
-st.sidebar.markdown("### Current Loan")
-st.sidebar.metric("Loan Amount", money(loan.principal))
-st.sidebar.metric("Monthly EMI", money(emi))
-
-if st.sidebar.button("Return to Welcome", use_container_width=True):
-    st.session_state.nav = "Welcome"
-    st.rerun()
+st.sidebar.write(f"**Reference:** {app.app_id}")
+st.sidebar.write(f"**Status:** {app.status}")
+st.sidebar.caption("Financial Analytics Project")
 
 
-# =========================================================
-# WELCOME / LANDING PAGE
-# =========================================================
+# =====================================================
+# 5. COMMON CALCULATIONS
+# =====================================================
 
-if selected_screen == "Welcome":
+emi = loan.calculate_emi()
+total = loan.total_payable()
+interest = loan.total_interest()
+schedule = loan.generate_schedule()
+
+monthly_income = applicant.monthly_income
+
+if monthly_income > 0:
+    debt_ratio = (
+        (applicant.existing_debt + emi)
+        / monthly_income
+    ) * 100
+else:
+    debt_ratio = 100
+
+
+# =====================================================
+# 6. LANDING PAGE
+# =====================================================
+
+if selected == "Landing Page":
 
     st.markdown("""
-    <div class="hero">
-        <div class="hero-title">🏦 LOAN WISE</div>
+    <div class="hero-box">
+
+        <div class="hero-title">
+            🏦 LOAN WISE
+        </div>
 
         <div class="hero-subtitle">
             Smart Loan Analysis & Decision Intelligence
         </div>
 
         <div class="hero-description">
-            Welcome to Loan Wise, a financial analytics platform
-            designed to simplify loan evaluation, EMI simulation,
-            mathematical analysis and intelligent financial
-            decision-making.
+            Welcome to Loan Wise, a financial analytics
+            platform designed to simplify loan evaluation,
+            EMI simulation, mathematical analysis and
+            intelligent financial decision-making.
+
             <br><br>
-            Explore financial calculations, analyze repayment
-            structures, evaluate affordability and compare
-            alternative loan scenarios through one integrated platform.
+
+            The platform combines financial mathematics,
+            loan modelling and analytical tools to support
+            informed lending decisions.
         </div>
 
         <div class="hero-tag">
             FINANCIAL ANALYTICS PROJECT
         </div>
+
     </div>
     """, unsafe_allow_html=True)
 
-    st.markdown("## Explore Loan Wise")
-    st.write(
-        "An integrated platform combining financial mathematics, "
-        "loan analytics and decision-support tools."
-    )
+    st.subheader("Explore Loan Wise")
 
     col1, col2, col3 = st.columns(3)
 
     with col1:
         st.markdown("""
         <div class="feature-card">
-            <h3>📊 Financial Analytics</h3>
-            <p>
-                Evaluate loan costs, monthly installments,
-                interest payments and repayment structures.
-            </p>
+            <div class="feature-title">
+                📊 Financial Analysis
+            </div>
+            <div class="feature-description">
+                Evaluate loan affordability, interest
+                costs and financial performance.
+            </div>
         </div>
         """, unsafe_allow_html=True)
 
     with col2:
         st.markdown("""
         <div class="feature-card">
-            <h3>📐 Mathematical Modeling</h3>
-            <p>
-                Apply financial formulas, numerical methods,
-                amortization and mathematical verification.
-            </p>
+            <div class="feature-title">
+                🧮 Mathematical Modelling
+            </div>
+            <div class="feature-description">
+                Apply financial mathematics, EMI
+                calculations and amortization models.
+            </div>
         </div>
         """, unsafe_allow_html=True)
 
     with col3:
         st.markdown("""
         <div class="feature-card">
-            <h3>💡 Decision Intelligence</h3>
-            <p>
-                Analyze affordability, compare financial
-                scenarios and support informed decisions.
-            </p>
+            <div class="feature-title">
+                🏦 Loan Decision Intelligence
+            </div>
+            <div class="feature-description">
+                Analyze credit risk and compare
+                financial alternatives.
+            </div>
         </div>
         """, unsafe_allow_html=True)
 
-    st.markdown("---")
+    st.divider()
 
-    st.markdown("### Start Your Financial Analysis")
-
-    if st.button("Start Your Financial Analysis →", use_container_width=True):
-        st.session_state.nav = "Executive Overview"
-        st.rerun()
-
-
-# =========================================================
-# EXECUTIVE OVERVIEW
-# =========================================================
-
-elif selected_screen == "Executive Overview":
-
-    st.title("📊 Executive Overview")
-    st.write("A consolidated overview of the current loan application.")
+    st.subheader("Platform Highlights")
 
     c1, c2, c3, c4 = st.columns(4)
 
-    c1.metric("Loan Principal", money(loan.principal))
-    c2.metric("Monthly EMI", money(emi))
-    c3.metric("Total Interest", money(total_interest))
-    c4.metric("Total Repayment", money(total_payable))
+    c1.metric("Loan Principal", f"PKR {loan.principal:,.0f}")
+    c2.metric("Monthly EMI", f"PKR {emi:,.2f}")
+    c3.metric("Interest Rate", f"{loan.annual_rate * 100:.2f}%")
+    c4.metric("Loan Tenure", f"{loan.months} Months")
 
-    st.markdown("---")
+    st.info(
+        "Select a module from the left navigation panel "
+        "to explore the Loan Wise platform."
+    )
 
-    left, right = st.columns(2)
 
-    with left:
-        st.subheader("Principal vs Interest")
+# =====================================================
+# 7. EXECUTIVE OVERVIEW
+# =====================================================
 
-        chart_data = pd.DataFrame({
-            "Component": ["Principal", "Interest"],
-            "Amount": [loan.principal, total_interest]
-        })
+elif selected == "Executive Overview":
 
-        st.bar_chart(
-            chart_data.set_index("Component"),
-            use_container_width=True
-        )
+    st.subheader("Financial Overview")
 
-    with right:
-        st.subheader("Monthly EMI Breakdown")
+    st.write(
+        "A professional financial analytics platform "
+        "for loan evaluation, EMI simulation, amortization "
+        "and repayment tracking."
+    )
 
-        emi_data = pd.DataFrame({
-            "Component": ["Principal Portion", "Interest Portion"],
-            "Amount": [
-                max(emi - (loan.principal * loan.annual_rate / 12), 0),
-                loan.principal * loan.annual_rate / 12
-            ]
-        })
+    c1, c2, c3, c4 = st.columns(4)
 
-        st.bar_chart(
-            emi_data.set_index("Component"),
-            use_container_width=True
-        )
+    c1.metric("Loan Principal", f"PKR {loan.principal:,.0f}")
+    c2.metric("Monthly EMI", f"PKR {emi:,.2f}")
+    c3.metric("Total Interest", f"PKR {interest:,.2f}")
+    c4.metric("Application Status", app.status)
 
-    st.markdown("---")
+    st.divider()
 
-    st.subheader("Loan Balance Over Time")
+    st.subheader("Loan Principal vs Interest")
 
-    if not schedule_df.empty and "Remaining Balance" in schedule_df.columns:
-        balance_chart = schedule_df[["Remaining Balance"]].copy()
-        balance_chart.index = range(1, len(balance_chart) + 1)
-        st.line_chart(balance_chart)
+    chart_data = pd.DataFrame({
+        "Amount (PKR)": {
+            "Principal": loan.principal,
+            "Interest": interest
+        }
+    })
 
-    st.markdown("---")
-
-    st.subheader("Applicant & Loan Information")
+    st.bar_chart(chart_data)
 
     col1, col2 = st.columns(2)
 
     with col1:
-        make_card(
-            "Applicant Information",
-            f"Monthly Income: {money(monthly_income)}",
-            applicant.full_name
-        )
+        st.markdown("### Applicant")
+        st.write(applicant.full_name)
+        st.write(f"Monthly Income: PKR {applicant.monthly_income:,.2f}")
+        st.write(f"Credit Score: {applicant.credit_score}")
 
     with col2:
-        make_card(
-            "Loan Information",
-            f"Annual Interest Rate: {loan.annual_rate * 100:.2f}%",
-            f"{loan.months} Months"
-        )
+        st.markdown("### Loan Summary")
+        st.write(f"Tenure: {loan.months} months")
+        st.write(f"Annual Rate: {loan.annual_rate * 100:.2f}%")
+        st.write(f"Total Payable: PKR {total:,.2f}")
 
 
-# =========================================================
-# APPLICANT & ELIGIBILITY
-# =========================================================
+# =====================================================
+# 8. APPLICANT & ELIGIBILITY
+# =====================================================
 
-elif selected_screen == "Applicant & Eligibility":
+elif selected == "Applicant & Eligibility":
 
-    st.title("👤 Applicant & Eligibility")
-    st.write("Enter applicant financial information to evaluate eligibility.")
+    st.subheader("Applicant Profile")
 
     with st.form("applicant_form"):
 
-        full_name = st.text_input(
-            "Applicant Full Name",
-            value=applicant.full_name
+        name = st.text_input("Full Name", applicant.full_name)
+
+        income = st.number_input(
+            "Monthly Income (PKR)",
+            min_value=0.0,
+            value=float(applicant.monthly_income)
         )
 
-        col1, col2 = st.columns(2)
+        expenses = st.number_input(
+            "Monthly Expenses (PKR)",
+            min_value=0.0,
+            value=float(applicant.monthly_expenses)
+        )
 
-        with col1:
-            income = st.number_input(
-                "Monthly Income (PKR)",
-                min_value=0.0,
-                value=float(applicant.monthly_income),
-                step=5000.0
-            )
+        debt = st.number_input(
+            "Existing Debt / EMI (PKR)",
+            min_value=0.0,
+            value=float(applicant.existing_debt)
+        )
 
-            expenses = st.number_input(
-                "Monthly Expenses (PKR)",
-                min_value=0.0,
-                value=float(applicant.monthly_expenses),
-                step=1000.0
-            )
-
-        with col2:
-            debt = st.number_input(
-                "Existing Monthly Debt (PKR)",
-                min_value=0.0,
-                value=float(applicant.existing_debt),
-                step=1000.0
-            )
-
-            credit_score = st.number_input(
-                "Credit Score",
-                min_value=300,
-                max_value=900,
-                value=int(applicant.credit_score),
-                step=10
-            )
+        score = st.number_input(
+            "Credit Score",
+            min_value=0,
+            max_value=900,
+            value=int(applicant.credit_score)
+        )
 
         submitted = st.form_submit_button(
-            "Save Applicant Information",
-            use_container_width=True
+            "Save & Evaluate Eligibility"
         )
 
         if submitted:
 
-            applicant.full_name = full_name
-            applicant.monthly_income = income
-            applicant.monthly_expenses = expenses
-            applicant.existing_debt = debt
-            applicant.credit_score = credit_score
+            if not name.strip():
+                st.error("Applicant name is required.")
 
-            st.success("Applicant information updated successfully.")
-            st.rerun()
+            elif income <= 0:
+                st.error("Monthly income must be greater than zero.")
 
-    st.markdown("---")
+            else:
+                applicant.full_name = name.strip()
+                applicant.monthly_income = income
+                applicant.monthly_expenses = expenses
+                applicant.existing_debt = debt
+                applicant.credit_score = int(score)
 
-    st.subheader("Applicant Financial Summary")
+                st.session_state.risk_assessed = False
+                st.session_state.insights_reviewed = False
 
-    available_income = (
-        applicant.monthly_income
-        - applicant.monthly_expenses
-        - applicant.existing_debt
+                st.success("Applicant profile saved.")
+
+                eligible, message = app.is_eligible()
+
+                if eligible:
+                    st.success(message)
+                else:
+                    st.warning(message)
+
+    st.divider()
+
+    st.subheader("Affordability Analysis")
+
+    c1, c2 = st.columns(2)
+
+    c1.metric(
+        "Disposable Income",
+        f"PKR {applicant.disposable_income():,.2f}"
     )
 
-    c1, c2, c3 = st.columns(3)
-
-    c1.metric("Monthly Income", money(applicant.monthly_income))
-    c2.metric("Monthly Expenses", money(applicant.monthly_expenses))
-    c3.metric("Disposable Income", money(available_income))
-
-    st.subheader("Eligibility Assessment")
-
-    try:
-        eligible = app.is_eligible()
-
-        if eligible:
-            st.success(
-                "Applicant meets the current application's eligibility checks."
-            )
-        else:
-            st.warning(
-                "Applicant does not currently meet all eligibility checks."
-            )
-
-    except Exception as error:
-        st.error(f"Eligibility assessment could not be completed: {error}")
+    c2.metric(
+        "Proposed Monthly EMI",
+        f"PKR {emi:,.2f}"
+    )
 
 
-# =========================================================
-# EMI & LOAN SIMULATOR
-# =========================================================
+# =====================================================
+# 9. EMI & LOAN SIMULATOR
+# =====================================================
 
-elif selected_screen == "EMI & Loan Simulator":
+elif selected == "EMI & Loan Simulator":
 
-    st.title("🧮 EMI & Loan Simulator")
-    st.write("Adjust loan parameters and calculate the monthly installment.")
+    st.subheader("Loan Parameters")
 
-    with st.form("loan_simulator_form"):
+    col1, col2 = st.columns(2)
 
-        col1, col2 = st.columns(2)
+    with col1:
 
-        with col1:
-            principal = st.number_input(
-                "Loan Principal (PKR)",
-                min_value=1000.0,
-                value=float(loan.principal),
-                step=10000.0
-            )
-
-            annual_rate = st.number_input(
-                "Annual Interest Rate (%)",
-                min_value=0.0,
-                max_value=100.0,
-                value=float(loan.annual_rate * 100),
-                step=0.5
-            )
-
-        with col2:
-            months = st.number_input(
-                "Loan Tenure (Months)",
-                min_value=1,
-                max_value=600,
-                value=int(loan.months),
-                step=1
-            )
-
-        update_loan = st.form_submit_button(
-            "Calculate & Update Loan",
-            use_container_width=True
+        principal = st.number_input(
+            "Principal Amount (PKR)",
+            min_value=1.0,
+            value=float(loan.principal)
         )
 
-        if update_loan:
+        annual_rate = st.number_input(
+            "Annual Interest Rate (%)",
+            min_value=0.0,
+            max_value=100.0,
+            value=float(loan.annual_rate * 100)
+        )
+
+        months = st.number_input(
+            "Tenure (Months)",
+            min_value=1,
+            max_value=600,
+            value=int(loan.months)
+        )
+
+        if st.button("Apply Loan Simulation"):
+
             loan.principal = principal
             loan.annual_rate = annual_rate / 100
             loan.months = int(months)
 
-            st.success("Loan parameters updated.")
+            st.session_state.risk_assessed = False
+            st.session_state.insights_reviewed = False
+
+            st.success("Loan simulation updated successfully.")
             st.rerun()
 
-    current_emi = calculate_emi(
-        loan.principal,
-        loan.annual_rate,
-        loan.months
+    with col2:
+
+        current_emi = loan.calculate_emi()
+
+        st.markdown("### Simulation Results")
+
+        st.metric("Monthly EMI", f"PKR {current_emi:,.2f}")
+        st.metric("Total Interest", f"PKR {loan.total_interest():,.2f}")
+        st.metric("Total Payable", f"PKR {loan.total_payable():,.2f}")
+
+    st.divider()
+
+    st.subheader("Compounding Comparison")
+
+    years = st.number_input(
+        "Comparison Period (Years)",
+        min_value=0.0,
+        max_value=100.0,
+        value=2.0
     )
 
-    current_total = current_emi * loan.months
-    current_interest = current_total - loan.principal
+    comparison = analyzer.compare_discrete_vs_continuous(
+        loan, years
+    )
 
-    st.markdown("---")
-    st.subheader("Simulation Results")
+    comparison_df = pd.DataFrame(
+        [
+            ["Monthly", comparison["monthly_compounding"]],
+            ["Daily", comparison["daily_compounding"]],
+            ["Continuous", comparison["continuous_limit"]]
+        ],
+        columns=["Compounding Method", "Future Value (PKR)"]
+    )
+
+    st.dataframe(
+        comparison_df,
+        use_container_width=True,
+        hide_index=True
+    )
+
+
+# =====================================================
+# 10. AMORTIZATION SCHEDULE
+# =====================================================
+
+elif selected == "Amortization Schedule":
+
+    st.subheader("Monthly Amortization Schedule")
+
+    rows = []
+
+    for row in schedule:
+
+        rows.append({
+            "Month": row.month,
+            "Opening Balance": row.opening_balance,
+            "Payment": row.payment,
+            "Principal": row.principal_paid,
+            "Interest": row.interest_paid,
+            "Remaining Balance": row.remaining_balance
+        })
+
+    df = pd.DataFrame(rows)
+
+    st.dataframe(
+        df.style.format({
+            "Opening Balance": "{:,.2f}",
+            "Payment": "{:,.2f}",
+            "Principal": "{:,.2f}",
+            "Interest": "{:,.2f}",
+            "Remaining Balance": "{:,.2f}"
+        }),
+        use_container_width=True,
+        hide_index=True
+    )
+
+    st.download_button(
+        "Download Amortization Schedule (CSV)",
+        df.to_csv(index=False),
+        file_name="LoanWise_Amortization.csv",
+        mime="text/csv"
+    )
+
+
+# =====================================================
+# 11. NUMERICAL & MATHEMATICAL LAB
+# =====================================================
+
+elif selected == "Numerical & Math Lab":
+
+    st.subheader("Mathematical Analysis Lab")
+
+    mono = analyzer.verify_monotonic_decrease(schedule)
+
+    bounded = analyzer.verify_boundedness(
+        schedule, loan.principal
+    )
+
+    implied = analyzer.solve_implied_annual_rate(
+        loan.principal,
+        loan.months,
+        emi
+    )
+
+    comparison = analyzer.compare_discrete_vs_continuous(
+        loan, 2
+    )
+
+    c1, c2 = st.columns(2)
+
+    c1.metric(
+        "Monotonic Balance Decrease",
+        "PASS" if mono else "FAIL"
+    )
+
+    c2.metric(
+        "Boundedness Verification",
+        "PASS" if bounded else "FAIL"
+    )
+
+    st.divider()
+
+    st.markdown("### Bisection Method")
+
+    st.metric(
+        "Implied Annual Interest Rate",
+        f"{implied * 100:.4f}%"
+    )
+
+    st.divider()
+
+    st.markdown("### Compounding Analysis (2 Years)")
 
     c1, c2, c3 = st.columns(3)
 
-    c1.metric("Monthly EMI", money(current_emi))
-    c2.metric("Total Interest", money(current_interest))
-    c3.metric("Total Repayment", money(current_total))
+    c1.metric(
+        "Monthly",
+        f"PKR {comparison['monthly_compounding']:,.2f}"
+    )
+
+    c2.metric(
+        "Daily",
+        f"PKR {comparison['daily_compounding']:,.2f}"
+    )
+
+    c3.metric(
+        "Continuous",
+        f"PKR {comparison['continuous_limit']:,.2f}"
+    )
 
     st.info(
-        "EMI is calculated using the reducing-balance loan formula "
-        "with a monthly interest rate."
+        "The mathematical lab evaluates loan balance behavior, "
+        "boundedness and the relationship between discrete "
+        "and continuous compounding."
     )
 
-    st.markdown("---")
 
-    st.subheader("Compounding Analysis")
+# =====================================================
+# 12. CREDIT RISK ANALYSIS
+# =====================================================
 
-    years = st.number_input(
-        "Investment Period (Years)",
-        min_value=1,
-        max_value=50,
-        value=2
-    )
+elif selected == "Credit Risk Analysis":
 
-    try:
-        compounding_results = analyzer.compare_discrete_vs_continuous(
-            loan,
-            years
-        )
+    st.subheader("Credit Risk Assessment")
 
-        st.write(compounding_results)
-
-    except Exception as error:
-        st.warning(
-            f"Compounding comparison could not be displayed: {error}"
-        )
-
-
-# =========================================================
-# AMORTIZATION SCHEDULE
-# =========================================================
-
-elif selected_screen == "Amortization Schedule":
-
-    st.title("📅 Amortization Schedule")
     st.write(
-        "View how each installment is divided between principal "
-        "repayment and interest."
+        "Analyze applicant creditworthiness using "
+        "credit score, income and debt obligations."
     )
 
-    st.metric("Monthly Installment", money(emi))
+    st.divider()
 
-    if not schedule_df.empty:
+    c1, c2, c3 = st.columns(3)
 
-        st.dataframe(
-            schedule_df,
-            use_container_width=True,
-            hide_index=True
-        )
+    c1.metric(
+        "Credit Score",
+        applicant.credit_score
+    )
 
-        csv_data = schedule_df.to_csv(index=False).encode("utf-8")
+    c2.metric(
+        "Monthly Income",
+        f"PKR {monthly_income:,.0f}"
+    )
 
-        st.download_button(
-            "Download Amortization Schedule CSV",
-            data=csv_data,
-            file_name="loan_amortization_schedule.csv",
-            mime="text/csv"
-        )
+    c3.metric(
+        "Debt-to-Income Ratio",
+        f"{debt_ratio:.2f}%"
+    )
 
-        st.markdown("---")
+    st.divider()
 
-        st.subheader("Principal and Interest Trend")
+    st.markdown("### Risk Evaluation")
 
-        chart_columns = [
-            column for column in ["Principal Paid", "Interest Paid"]
-            if column in schedule_df.columns
-        ]
+    if applicant.credit_score >= 750 and debt_ratio <= 30:
+        risk = "Low"
+        explanation = "Strong credit score and manageable debt obligations."
 
-        if chart_columns:
-            st.bar_chart(
-                schedule_df[chart_columns],
-                use_container_width=True
-            )
+    elif applicant.credit_score >= 650 and debt_ratio <= 40:
+        risk = "Moderate"
+        explanation = "Applicant has a reasonable credit profile with some financial obligations."
 
     else:
-        st.warning("No amortization schedule is currently available.")
+        risk = "High"
+        explanation = "Credit score or debt obligations indicate increased financial risk."
 
+    if risk == "Low":
+        st.success("Risk Category: LOW")
 
-# =========================================================
-# NUMERICAL & MATHEMATICAL LAB
-# =========================================================
+    elif risk == "Moderate":
+        st.warning("Risk Category: MODERATE")
 
-elif selected_screen == "Numerical & Math Lab":
+    else:
+        st.error("Risk Category: HIGH")
 
-    st.title("📐 Numerical & Mathematical Lab")
+    st.write(explanation)
 
-    st.write(
-        "This module applies mathematical verification and numerical "
-        "methods to the current loan."
+    st.divider()
+
+    st.markdown("### Risk Assessment Factors")
+
+    factors = pd.DataFrame({
+        "Factor": [
+            "Credit Score",
+            "Debt-to-Income Ratio",
+            "Monthly Disposable Income"
+        ],
+        "Applicant Value": [
+            applicant.credit_score,
+            f"{debt_ratio:.2f}%",
+            f"PKR {applicant.disposable_income():,.2f}"
+        ]
+    })
+
+    st.dataframe(
+        factors,
+        use_container_width=True,
+        hide_index=True
     )
 
-    st.markdown("### 1. Monotonic Decrease Verification")
+    st.info(
+        "This is an academic risk classification model, "
+        "not an official bank credit decision or verified credit report."
+    )
 
-    try:
-        monotonic_result = analyzer.verify_monotonic_decrease(schedule)
+    if st.button("Complete Risk Assessment"):
 
-        st.write("Checks whether the outstanding loan balance decreases.")
-        st.write(f"Result: **{monotonic_result}**")
+        st.session_state.risk_assessed = True
 
-        if monotonic_result:
-            st.success("Monotonic decrease condition verified.")
-        else:
-            st.warning("Monotonic decrease condition was not verified.")
-
-    except Exception as error:
-        st.error(f"Verification error: {error}")
-
-    st.markdown("---")
-
-    st.markdown("### 2. Boundedness Verification")
-
-    try:
-        bounded_result = analyzer.verify_boundedness(
-            schedule,
-            loan.principal
+        st.success(
+            f"Credit risk assessment completed. Category: {risk}"
         )
 
-        st.write("Checks whether the repayment schedule remains within bounds.")
-        st.write(f"Result: **{bounded_result}**")
 
-        if bounded_result:
-            st.success("Boundedness condition verified.")
-        else:
-            st.warning("Boundedness condition was not verified.")
+# =====================================================
+# 13. FINANCIAL INSIGHTS
+# =====================================================
 
-    except Exception as error:
-        st.error(f"Verification error: {error}")
+elif selected == "Financial Insights":
 
-    st.markdown("---")
-
-    st.markdown("### 3. Implied Annual Interest Rate")
+    st.subheader("Financial Performance & Insights")
 
     st.write(
-        "Numerical method: Bisection Method"
+        "Explore the relationship between income, expenses, "
+        "loan repayments and total borrowing costs."
     )
 
-    try:
-        implied_rate = analyzer.solve_implied_annual_rate(
-            loan.principal,
-            loan.months,
-            emi
+    st.divider()
+
+    disposable = applicant.disposable_income()
+
+    c1, c2, c3 = st.columns(3)
+
+    c1.metric(
+        "Monthly Income",
+        f"PKR {monthly_income:,.2f}"
+    )
+
+    c2.metric(
+        "Monthly Expenses",
+        f"PKR {applicant.monthly_expenses:,.2f}"
+    )
+
+    c3.metric(
+        "Disposable Income",
+        f"PKR {disposable:,.2f}"
+    )
+
+    st.divider()
+
+    st.markdown("### Income Allocation")
+
+    income_data = pd.DataFrame({
+        "Monthly Amount (PKR)": {
+            "Living Expenses": applicant.monthly_expenses,
+            "Existing Debt": applicant.existing_debt,
+            "Proposed EMI": emi,
+            "Remaining Income": max(
+                0,
+                monthly_income
+                - applicant.monthly_expenses
+                - applicant.existing_debt
+                - emi
+            )
+        }
+    })
+
+    st.bar_chart(income_data)
+
+    st.divider()
+
+    st.markdown("### Loan Cost Analysis")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+
+        st.metric(
+            "Principal Amount",
+            f"PKR {loan.principal:,.2f}"
         )
 
         st.metric(
-            "Calculated Implied Annual Rate",
-            f"{implied_rate:.4f}%"
-        )
-
-    except Exception as error:
-        st.warning(f"Implied rate calculation unavailable: {error}")
-
-    st.markdown("---")
-
-    st.markdown("### 4. Compound Growth Comparison")
-
-    years = st.number_input(
-        "Select Number of Years",
-        min_value=1,
-        max_value=50,
-        value=2,
-        key="math_lab_years"
-    )
-
-    try:
-        results = analyzer.compare_discrete_vs_continuous(
-            loan,
-            years
-        )
-
-        st.write(results)
-
-    except Exception as error:
-        st.warning(f"Comparison unavailable: {error}")
-
-
-# =========================================================
-# LOAN AFFORDABILITY ANALYSIS
-# =========================================================
-
-elif selected_screen == "Loan Affordability Analysis":
-
-    st.title("💰 Loan Affordability Analysis")
-
-    st.write(
-        "Evaluate whether a proposed loan installment is affordable "
-        "based on monthly income, expenses and existing debt."
-    )
-
-    st.markdown("### Financial Information")
-
-    col1, col2 = st.columns(2)
-
-    with col1:
-        affordability_income = st.number_input(
-            "Monthly Gross Income (PKR)",
-            min_value=0.0,
-            value=float(applicant.monthly_income),
-            step=5000.0,
-            key="aff_income"
-        )
-
-        affordability_expenses = st.number_input(
-            "Monthly Expenses (PKR)",
-            min_value=0.0,
-            value=float(applicant.monthly_expenses),
-            step=1000.0,
-            key="aff_expenses"
-        )
-
-        affordability_debt = st.number_input(
-            "Existing Monthly Debt (PKR)",
-            min_value=0.0,
-            value=float(applicant.existing_debt),
-            step=1000.0,
-            key="aff_debt"
+            "Total Interest",
+            f"PKR {interest:,.2f}"
         )
 
     with col2:
-        proposed_amount = st.number_input(
-            "Proposed Loan Amount (PKR)",
-            min_value=1000.0,
-            value=float(loan.principal),
-            step=10000.0,
-            key="aff_amount"
+
+        st.metric(
+            "Total Repayment",
+            f"PKR {total:,.2f}"
         )
 
-        proposed_rate = st.number_input(
-            "Annual Interest Rate (%)",
-            min_value=0.0,
-            max_value=100.0,
-            value=float(loan.annual_rate * 100),
-            step=0.5,
-            key="aff_rate"
+        interest_share = (
+            interest / total * 100
+            if total > 0 else 0
         )
 
-        proposed_months = st.number_input(
-            "Loan Tenure (Months)",
-            min_value=1,
-            max_value=600,
-            value=int(loan.months),
-            key="aff_months"
+        st.metric(
+            "Interest Share",
+            f"{interest_share:.2f}%"
         )
 
-    proposed_emi = calculate_emi(
-        proposed_amount,
-        proposed_rate / 100,
-        int(proposed_months)
-    )
+    st.divider()
 
-    available_before_loan = (
-        affordability_income
-        - affordability_expenses
-        - affordability_debt
-    )
+    st.markdown("### Financial Observations")
 
-    remaining_income = available_before_loan - proposed_emi
+    if disposable >= emi:
 
-    if affordability_income > 0:
-        dti_ratio = (
-            (affordability_debt + proposed_emi)
-            / affordability_income
-        ) * 100
-    else:
-        dti_ratio = 0
-
-    st.markdown("---")
-    st.subheader("Affordability Results")
-
-    c1, c2, c3 = st.columns(3)
-
-    c1.metric("Proposed EMI", money(proposed_emi))
-    c2.metric("Remaining Monthly Income", money(remaining_income))
-    c3.metric("Debt-to-Income Ratio", f"{dti_ratio:.2f}%")
-
-    st.markdown("---")
-
-    st.subheader("Monthly Income Distribution")
-
-    distribution = pd.DataFrame({
-        "Category": [
-            "Monthly Expenses",
-            "Existing Debt",
-            "Proposed EMI",
-            "Remaining Income"
-        ],
-        "Amount": [
-            affordability_expenses,
-            affordability_debt,
-            proposed_emi,
-            max(remaining_income, 0)
-        ]
-    })
-
-    st.bar_chart(
-        distribution.set_index("Category"),
-        use_container_width=True
-    )
-
-    st.markdown("---")
-
-    st.subheader("Affordability Assessment")
-
-    if affordability_income <= 0:
-        st.error("Please enter a valid monthly income.")
-
-    elif remaining_income < 0:
-        st.error(
-            "The proposed EMI exceeds the income available after "
-            "expenses and existing debt."
-        )
-
-    elif dti_ratio <= 35:
         st.success(
-            "The proposed loan appears affordable under this "
-            "illustrative debt-to-income guideline."
-        )
-
-    elif dti_ratio <= 45:
-        st.warning(
-            "The proposed loan may be manageable, but it requires "
-            "careful financial planning."
+            "The applicant's disposable income is sufficient "
+            "to cover the proposed monthly EMI."
         )
 
     else:
+
+        st.warning(
+            "The proposed EMI exceeds the applicant's "
+            "disposable income."
+        )
+
+    if debt_ratio <= 30:
+
+        st.info(
+            "Debt obligations are relatively low compared "
+            "to monthly income."
+        )
+
+    elif debt_ratio <= 40:
+
+        st.warning(
+            "Debt obligations require careful monitoring."
+        )
+
+    else:
+
         st.error(
-            "The proposed loan may place significant pressure "
-            "on the applicant's monthly finances."
+            "High debt obligations may affect repayment capacity."
         )
 
     st.caption(
-        "Note: These thresholds are illustrative analytical guidelines, "
-        "not official bank approval criteria or a lending decision."
+        "Insights are based on entered demonstration data "
+        "and mathematical calculations."
     )
 
+    if st.button("Mark Financial Insights as Reviewed"):
 
-# =========================================================
-# FINANCIAL SCENARIO ANALYSIS
-# =========================================================
+        st.session_state.insights_reviewed = True
 
-elif selected_screen == "Financial Scenario Analysis":
-
-    st.title("📈 Financial Scenario Analysis")
-
-    st.write(
-        "Compare two different loan scenarios to understand how "
-        "interest rates and repayment periods affect financial cost."
-    )
-
-    st.markdown("### Scenario A - Current Loan")
-
-    col1, col2 = st.columns(2)
-
-    with col1:
-        scenario_a_amount = st.number_input(
-            "Scenario A Loan Amount (PKR)",
-            min_value=1000.0,
-            value=float(loan.principal),
-            step=10000.0
+        st.success(
+            "Financial insights marked as reviewed."
         )
 
-        scenario_a_rate = st.number_input(
-            "Scenario A Annual Rate (%)",
-            min_value=0.0,
-            max_value=100.0,
-            value=float(loan.annual_rate * 100),
-            step=0.5
-        )
 
-        scenario_a_months = st.number_input(
-            "Scenario A Tenure (Months)",
-            min_value=1,
-            max_value=600,
-            value=int(loan.months)
-        )
+# =====================================================
+# 14. TERMS & APR DISCLOSURE
+# =====================================================
 
-    with col2:
+elif selected == "Terms & APR Disclosure":
 
-        st.markdown("### Scenario B - Alternative Loan")
+    st.subheader("APR Disclosure & Loan Agreement")
 
-        scenario_b_amount = st.number_input(
-            "Scenario B Loan Amount (PKR)",
-            min_value=1000.0,
-            value=float(loan.principal),
-            step=10000.0
-        )
+    disclosures = {
+        "Application Reference": app.app_id,
+        "Principal Amount": f"PKR {loan.principal:,.2f}",
+        "Annual Interest Rate": f"{loan.annual_rate * 100:.2f}%",
+        "Monthly EMI": f"PKR {emi:,.2f}",
+        "Repayment Tenure": f"{loan.months} Months",
+        "Total Interest": f"PKR {interest:,.2f}",
+        "Total Payable": f"PKR {total:,.2f}"
+    }
 
-        scenario_b_rate = st.number_input(
-            "Scenario B Annual Rate (%)",
-            min_value=0.0,
-            max_value=100.0,
-            value=max(float(loan.annual_rate * 100) - 1, 0),
-            step=0.5
-        )
+    for key, value in disclosures.items():
 
-        scenario_b_months = st.number_input(
-            "Scenario B Tenure (Months)",
-            min_value=1,
-            max_value=600,
-            value=int(loan.months)
-        )
+        c1, c2 = st.columns(2)
 
-    if st.button("Compare Financial Scenarios", use_container_width=True):
+        c1.write(f"**{key}**")
+        c2.write(value)
 
-        emi_a = calculate_emi(
-            scenario_a_amount,
-            scenario_a_rate / 100,
-            int(scenario_a_months)
-        )
-
-        emi_b = calculate_emi(
-            scenario_b_amount,
-            scenario_b_rate / 100,
-            int(scenario_b_months)
-        )
-
-        total_a = emi_a * scenario_a_months
-        total_b = emi_b * scenario_b_months
-
-        interest_a = total_a - scenario_a_amount
-        interest_b = total_b - scenario_b_amount
-
-        st.session_state.scenario_results = {
-            "emi_a": emi_a,
-            "emi_b": emi_b,
-            "total_a": total_a,
-            "total_b": total_b,
-            "interest_a": interest_a,
-            "interest_b": interest_b
-        }
-
-    results = st.session_state.scenario_results
-
-    if results is not None:
-
-        st.markdown("---")
-        st.subheader("Scenario Comparison Results")
-
-        comparison_df = pd.DataFrame({
-            "Financial Metric": [
-                "Monthly EMI",
-                "Total Interest",
-                "Total Repayment"
-            ],
-            "Scenario A": [
-                results["emi_a"],
-                results["interest_a"],
-                results["total_a"]
-            ],
-            "Scenario B": [
-                results["emi_b"],
-                results["interest_b"],
-                results["total_b"]
-            ]
-        })
-
-        st.dataframe(
-            comparison_df,
-            use_container_width=True,
-            hide_index=True
-        )
-
-        c1, c2, c3 = st.columns(3)
-
-        c1.metric(
-            "Scenario A EMI",
-            money(results["emi_a"])
-        )
-
-        c2.metric(
-            "Scenario B EMI",
-            money(results["emi_b"])
-        )
-
-        c3.metric(
-            "Interest Difference",
-            money(abs(results["interest_a"] - results["interest_b"]))
-        )
-
-        st.subheader("Total Interest Comparison")
-
-        interest_chart = pd.DataFrame({
-            "Scenario": ["Scenario A", "Scenario B"],
-            "Total Interest": [
-                results["interest_a"],
-                results["interest_b"]
-            ]
-        })
-
-        st.bar_chart(
-            interest_chart.set_index("Scenario"),
-            use_container_width=True
-        )
-
-        if results["interest_a"] < results["interest_b"]:
-            st.success(
-                "Scenario A has the lower total interest cost."
-            )
-
-        elif results["interest_b"] < results["interest_a"]:
-            st.success(
-                "Scenario B has the lower total interest cost."
-            )
-
-        else:
-            st.info(
-                "Both scenarios have the same total interest cost."
-            )
-
-
-# =========================================================
-# TERMS & APR DISCLOSURE
-# =========================================================
-
-elif selected_screen == "Terms & APR Disclosure":
-
-    st.title("📄 Terms & APR Disclosure")
-
-    st.write(
-        "Review the financial details of the loan before accepting "
-        "the application terms."
-    )
-
-    st.subheader("Loan Disclosure")
-
-    disclosure_df = pd.DataFrame({
-        "Description": [
-            "Application Reference",
-            "Loan Principal",
-            "Annual Interest Rate",
-            "Monthly EMI",
-            "Loan Tenure",
-            "Total Interest",
-            "Total Payable"
-        ],
-        "Value": [
-            app.app_id,
-            money(loan.principal),
-            f"{loan.annual_rate * 100:.2f}%",
-            money(emi),
-            f"{loan.months} Months",
-            money(total_interest),
-            money(total_payable)
-        ]
-    })
-
-    st.table(disclosure_df)
-
-    st.markdown("---")
-
-    st.subheader("Important Information")
-
-    st.write("""
-    - EMI represents the estimated monthly loan installment.
-    - Total interest represents the estimated borrowing cost.
-    - Actual bank charges and processing fees may differ.
-    - Final loan approval depends on the relevant financial institution.
-    - This application is an academic financial analytics prototype.
-    """)
+    st.divider()
 
     accepted = st.checkbox(
-        "I have reviewed and understood the loan terms and financial disclosure.",
-        value=bool(getattr(app, "terms_accepted", False))
+        "I have reviewed and accept the displayed project terms.",
+        value=app.terms_accepted
     )
 
-    if st.button("Save Terms Acceptance", use_container_width=True):
+    if st.button("Save Agreement Status"):
 
         app.terms_accepted = accepted
 
         if accepted:
-            st.success("Terms acceptance saved successfully.")
+            st.success("Agreement accepted.")
         else:
-            st.warning("Terms have not been accepted.")
+            st.info("Agreement not accepted.")
 
 
-# =========================================================
-# APPLICATION WORKFLOW
-# =========================================================
+# =====================================================
+# 15. APPLICATION WORKFLOW
+# =====================================================
 
-elif selected_screen == "Application Workflow":
+elif selected == "Application Workflow":
 
-    st.title("🔄 Application Workflow")
+    st.subheader("Application Readiness & Workflow")
 
-    st.write(
-        "Review the application's progress through the financial "
-        "assessment stages."
+    eligible, message = app.is_eligible()
+
+    checks = [
+        (
+            "Income & Eligibility",
+            eligible,
+            message
+        ),
+        (
+            "Credit Risk Analysis",
+            st.session_state.risk_assessed,
+            "Risk assessment completed"
+            if st.session_state.risk_assessed
+            else "Pending risk assessment"
+        ),
+        (
+            "Financial Insights",
+            st.session_state.insights_reviewed,
+            "Financial insights reviewed"
+            if st.session_state.insights_reviewed
+            else "Pending financial review"
+        ),
+        (
+            "Terms Acceptance",
+            app.terms_accepted,
+            "Accepted"
+            if app.terms_accepted
+            else "Pending"
+        )
+    ]
+
+    passed = sum(
+        1 for item in checks if item[1]
     )
 
-    try:
-        eligibility_status = app.is_eligible()
-    except Exception:
-        eligibility_status = False
+    progress = passed / len(checks)
 
-    affordability_status = disposable_income >= emi
-    terms_status = bool(getattr(app, "terms_accepted", False))
-
-    st.subheader("Application Checklist")
-
-    st.write("Applicant Eligibility")
-
-    if eligibility_status:
-        st.success("Eligibility checks passed.")
-    else:
-        st.warning("Eligibility checks are incomplete or not passed.")
-
-    st.write("Loan Affordability")
-
-    if affordability_status:
-        st.success("Estimated EMI is within disposable income.")
-    else:
-        st.warning("Estimated EMI exceeds disposable income.")
-
-    st.write("Terms & APR Disclosure")
-
-    if terms_status:
-        st.success("Terms and disclosure accepted.")
-    else:
-        st.warning("Terms acceptance is pending.")
-
-    st.markdown("---")
-
-    completed_checks = sum([
-        bool(eligibility_status),
-        bool(affordability_status),
-        bool(terms_status)
-    ])
-
-    progress = completed_checks / 3
-
-    st.subheader("Application Progress")
     st.progress(progress)
 
-    st.write(f"{completed_checks} out of 3 checks completed.")
+    st.write(
+        f"Application Readiness: {progress * 100:.0f}%"
+    )
 
-    if st.button("Evaluate Application Status", use_container_width=True):
+    for title, status, detail in checks:
 
-        if eligibility_status and affordability_status and terms_status:
-            app.status = "Approved"
-            st.success("All application checks passed. Status: Approved.")
+        if status:
+            st.success(f"✓ {title}: {detail}")
 
         else:
-            app.status = "In Review"
-            st.warning(
-                "Some checks are pending. Application status: In Review."
-            )
+            st.warning(f"○ {title}: {detail}")
 
-    st.markdown("---")
-
-    current_status = getattr(app, "status", "In Review")
-
-    st.subheader("Current Application Status")
-
-    st.info(f"Application Status: {current_status}")
-
-
-# =========================================================
-# REPAYMENT & RECEIPTS
-# =========================================================
-
-elif selected_screen == "Repayment & Receipts":
-
-    st.title("💳 Repayment & Receipts")
-
-    st.write(
-        "Track installment payments and view generated payment receipts."
+    approved = all(
+        item[1] for item in checks
     )
 
-    paid_installments = getattr(app, "paid_installments", 0)
-
-    try:
-        paid_installments = int(paid_installments)
-    except Exception:
-        paid_installments = 0
-
-    remaining_installments = max(
-        loan.months - paid_installments,
-        0
+    app.status = (
+        "Approved"
+        if approved
+        else "In Review"
     )
 
-    amount_paid = paid_installments * emi
-    remaining_amount = remaining_installments * emi
+    if approved:
+
+        st.success(
+            "APPLICATION STATUS: APPROVED"
+        )
+
+    else:
+
+        st.warning(
+            "APPLICATION STATUS: IN REVIEW"
+        )
+
+        st.info(
+            "Complete all pending requirements to proceed."
+        )
+
+
+# =====================================================
+# 16. REPAYMENT & RECEIPTS
+# =====================================================
+
+elif selected == "Repayment & Receipts":
+
+    st.subheader("Repayment Management")
+
+    paid = len(app.receipts)
+
+    total_months = int(loan.months)
 
     c1, c2, c3 = st.columns(3)
 
-    c1.metric("Paid Installments", f"{paid_installments}/{loan.months}")
-    c2.metric("Amount Paid", money(amount_paid))
-    c3.metric("Remaining Amount", money(remaining_amount))
+    c1.metric(
+        "Payments Completed",
+        f"{paid}/{total_months}"
+    )
 
-    progress = min(
-        paid_installments / loan.months,
-        1
-    ) if loan.months > 0 else 0
+    c2.metric(
+        "Monthly EMI",
+        f"PKR {emi:,.2f}"
+    )
 
-    st.subheader("Repayment Progress")
-    st.progress(progress)
+    c3.metric(
+        "Receipts Issued",
+        str(len(app.receipts))
+    )
 
-    st.markdown("---")
+    progress = paid / max(total_months, 1)
 
-    st.subheader("Payment History")
+    st.progress(
+        min(max(progress, 0.0), 1.0)
+    )
 
-    receipts = getattr(app, "receipts", [])
-    receipts_df = get_receipts_dataframe(receipts)
+    st.write(
+        f"Repayment Progress: {progress * 100:.1f}%"
+    )
 
-    if not receipts_df.empty:
+    st.divider()
+
+    st.markdown("### Payment Records")
+
+    if app.receipts:
+
+        receipt_data = []
+
+        for receipt in app.receipts:
+
+            receipt_data.append({
+                "Receipt ID": receipt.receipt_id,
+                "Month": receipt.month_number,
+                "Amount Paid": receipt.amount_paid
+            })
+
+        receipt_df = pd.DataFrame(receipt_data)
 
         st.dataframe(
-            receipts_df,
+            receipt_df,
             use_container_width=True,
             hide_index=True
         )
 
-        receipt_csv = receipts_df.to_csv(index=False).encode("utf-8")
-
         st.download_button(
-            "Download Payment History CSV",
-            data=receipt_csv,
-            file_name="loan_payment_history.csv",
+            "Download Payment History (CSV)",
+            receipt_df.to_csv(index=False),
+            file_name="LoanWise_Payment_History.csv",
             mime="text/csv"
         )
 
     else:
-        st.info("No payment receipts have been generated yet.")
 
-    st.markdown("---")
+        st.info("No payments recorded yet.")
 
-    st.subheader("Record Next Installment")
+    st.divider()
 
-    current_status = getattr(app, "status", "In Review")
+    st.markdown("### Make Payment")
 
-    if current_status != "Approved":
-
-        st.warning(
-            "Installment recording is available after the application "
-            "status becomes Approved."
-        )
-
-    elif paid_installments >= loan.months:
+    if paid >= total_months:
 
         st.success("All installments have been paid.")
 
+    elif app.status != "Approved":
+
+        st.warning(
+            "Complete and approve your application workflow first."
+        )
+
     else:
 
-        st.write(f"Next installment amount: **{money(emi)}**")
+        st.write(f"Next Installment: {paid + 1}")
 
-        if st.button("Pay Next Installment", use_container_width=True):
+        if st.button("Pay Next Installment & Generate Receipt"):
 
-            try:
-                app.pay_next_installment()
-                st.success("Installment recorded successfully.")
-                st.rerun()
+            receipt = app.pay_next_installment()
 
-            except Exception as error:
-                st.error(f"Payment could not be recorded: {error}")
+            if receipt is None:
+
+                st.success("All installments have been paid.")
+
+            else:
+
+                st.success("Payment recorded successfully!")
+
+                st.write(f"Receipt ID: {receipt.receipt_id}")
+
+                st.write(
+                    f"Amount: PKR {receipt.amount_paid:,.2f}"
+                )
+
+            st.rerun()
 
 
-# =========================================================
-# BANK COMPARISON
-# =========================================================
+# =====================================================
+# 17. BANK COMPARISON
+# =====================================================
 
-elif selected_screen == "Bank Comparison":
+elif selected == "Bank Comparison":
 
-    st.title("🏦 Bank Comparison")
+    st.subheader("🏦 Bank Loan Comparison")
 
     st.write(
-        "Compare two hypothetical bank loan offers using the same "
-        "loan amount and repayment period."
+        "Compare two banks based on interest rates, "
+        "processing fees, monthly EMI and total repayment."
     )
+
+    st.info(
+        "Enter the loan rates and fees offered by the "
+        "banks to compare their estimated costs."
+    )
+
+    st.divider()
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+
+        st.markdown("### Bank A")
+
+        bank_a = st.text_input(
+            "Bank A Name",
+            value="HBL",
+            key="bank_a_name"
+        )
+
+        rate_a = st.number_input(
+            "Annual Interest Rate (%)",
+            min_value=0.0,
+            max_value=100.0,
+            value=15.0,
+            key="rate_a"
+        )
+
+        fee_a = st.number_input(
+            "Processing Fee (PKR)",
+            min_value=0.0,
+            value=2000.0,
+            key="fee_a"
+        )
+
+    with col2:
+
+        st.markdown("### Bank B")
+
+        bank_b = st.text_input(
+            "Bank B Name",
+            value="UBL",
+            key="bank_b_name"
+        )
+
+        rate_b = st.number_input(
+            "Annual Interest Rate (%)",
+            min_value=0.0,
+            max_value=100.0,
+            value=13.0,
+            key="rate_b"
+        )
+
+        fee_b = st.number_input(
+            "Processing Fee (PKR)",
+            min_value=0.0,
+            value=1500.0,
+            key="fee_b"
+        )
+
+    st.divider()
 
     st.markdown("### Common Loan Parameters")
 
     col1, col2 = st.columns(2)
 
     with col1:
+
         comparison_principal = st.number_input(
             "Loan Amount (PKR)",
-            min_value=1000.0,
-            value=float(loan.principal),
-            step=10000.0,
+            min_value=1.0,
+            value=500000.0,
             key="comparison_principal"
         )
 
     with col2:
+
         comparison_months = st.number_input(
             "Loan Tenure (Months)",
             min_value=1,
             max_value=600,
-            value=int(loan.months),
+            value=24,
             key="comparison_months"
         )
 
-    st.markdown("---")
-    st.markdown("### Bank A")
+    def calculate_bank_emi(principal, monthly_rate, months):
 
-    bank_a_name = st.text_input(
-        "Bank A Name",
-        value="Bank A"
-    )
+        if monthly_rate == 0:
+            return principal / months
 
-    bank_a_rate = st.number_input(
-        "Bank A Annual Interest Rate (%)",
-        min_value=0.0,
-        max_value=100.0,
-        value=14.0,
-        step=0.5
-    )
+        factor = (1 + monthly_rate) ** months
 
-    bank_a_fee = st.number_input(
-        "Bank A Processing Fee (PKR)",
-        min_value=0.0,
-        value=5000.0,
-        step=500.0
-    )
-
-    st.markdown("---")
-    st.markdown("### Bank B")
-
-    bank_b_name = st.text_input(
-        "Bank B Name",
-        value="Bank B"
-    )
-
-    bank_b_rate = st.number_input(
-        "Bank B Annual Interest Rate (%)",
-        min_value=0.0,
-        max_value=100.0,
-        value=13.0,
-        step=0.5
-    )
-
-    bank_b_fee = st.number_input(
-        "Bank B Processing Fee (PKR)",
-        min_value=0.0,
-        value=7500.0,
-        step=500.0
-    )
+        return (
+            principal * monthly_rate * factor
+        ) / (factor - 1)
 
     if st.button("Compare Banks", use_container_width=True):
 
-        rate_a = bank_a_rate / 100
-        rate_b = bank_b_rate / 100
+        if not bank_a.strip() or not bank_b.strip():
 
-        emi_a = calculate_emi(
-            comparison_principal,
-            rate_a,
-            int(comparison_months)
-        )
+            st.error("Please enter both bank names.")
 
-        emi_b = calculate_emi(
-            comparison_principal,
-            rate_b,
-            int(comparison_months)
-        )
+        else:
 
-        interest_a = (emi_a * comparison_months) - comparison_principal
-        interest_b = (emi_b * comparison_months) - comparison_principal
+            emi_a = calculate_bank_emi(
+                comparison_principal,
+                rate_a / 100 / 12,
+                comparison_months
+            )
 
-        total_a = comparison_principal + interest_a + bank_a_fee
-        total_b = comparison_principal + interest_b + bank_b_fee
+            emi_b = calculate_bank_emi(
+                comparison_principal,
+                rate_b / 100 / 12,
+                comparison_months
+            )
 
-        st.session_state.bank_comparison_results = {
-            "bank_a_name": bank_a_name,
-            "bank_b_name": bank_b_name,
-            "emi_a": emi_a,
-            "emi_b": emi_b,
-            "interest_a": interest_a,
-            "interest_b": interest_b,
-            "total_a": total_a,
-            "total_b": total_b,
-            "fee_a": bank_a_fee,
-            "fee_b": bank_b_fee
-        }
+            interest_a = (
+                emi_a * comparison_months
+                - comparison_principal
+            )
 
-    results = st.session_state.bank_comparison_results
+            interest_b = (
+                emi_b * comparison_months
+                - comparison_principal
+            )
 
-    if results is not None:
+            total_a = (
+                emi_a * comparison_months + fee_a
+            )
 
-        st.markdown("---")
-        st.subheader("Bank Comparison Results")
+            total_b = (
+                emi_b * comparison_months + fee_b
+            )
 
-        comparison_results = pd.DataFrame({
-            "Financial Metric": [
-                "Annual Interest Rate",
-                "Monthly EMI",
-                "Total Interest",
-                "Processing Fee",
-                "Total Cost Including Fee"
-            ],
-            results["bank_a_name"]: [
-                f"{bank_a_rate:.2f}%",
-                money(results["emi_a"]),
-                money(results["interest_a"]),
-                money(results["fee_a"]),
-                money(results["total_a"])
-            ],
-            results["bank_b_name"]: [
-                f"{bank_b_rate:.2f}%",
-                money(results["emi_b"]),
-                money(results["interest_b"]),
-                money(results["fee_b"]),
-                money(results["total_b"])
-            ]
-        })
+            st.session_state.bank_comparison_results = {
+                "bank_a": bank_a.strip(),
+                "bank_b": bank_b.strip(),
+                "emi_a": emi_a,
+                "emi_b": emi_b,
+                "interest_a": interest_a,
+                "interest_b": interest_b,
+                "total_a": total_a,
+                "total_b": total_b
+            }
 
-        st.dataframe(
-            comparison_results,
-            use_container_width=True,
-            hide_index=True
-        )
+    if "bank_comparison_results" in st.session_state:
+
+        result = st.session_state.bank_comparison_results
+
+        st.divider()
+
+        st.subheader("Comparison Results")
 
         col1, col2 = st.columns(2)
 
         with col1:
+
+            st.markdown(f"### {result['bank_a']}")
+
             st.metric(
-                f"{results['bank_a_name']} EMI",
-                money(results["emi_a"])
+                "Monthly EMI",
+                f"PKR {result['emi_a']:,.2f}"
             )
 
             st.metric(
-                f"{results['bank_a_name']} Total Cost",
-                money(results["total_a"])
+                "Total Interest",
+                f"PKR {result['interest_a']:,.2f}"
+            )
+
+            st.metric(
+                "Total Repayment (Including Fee)",
+                f"PKR {result['total_a']:,.2f}"
             )
 
         with col2:
+
+            st.markdown(f"### {result['bank_b']}")
+
             st.metric(
-                f"{results['bank_b_name']} EMI",
-                money(results["emi_b"])
+                "Monthly EMI",
+                f"PKR {result['emi_b']:,.2f}"
             )
 
             st.metric(
-                f"{results['bank_b_name']} Total Cost",
-                money(results["total_b"])
+                "Total Interest",
+                f"PKR {result['interest_b']:,.2f}"
             )
 
-        st.subheader("Total Cost Comparison")
+            st.metric(
+                "Total Repayment (Including Fee)",
+                f"PKR {result['total_b']:,.2f}"
+            )
 
-        bank_chart = pd.DataFrame({
-            "Bank": [
-                results["bank_a_name"],
-                results["bank_b_name"]
-            ],
-            "Total Cost": [
-                results["total_a"],
-                results["total_b"]
+        st.divider()
+
+        st.subheader("Financial Cost Comparison")
+
+        comparison_chart = pd.DataFrame({
+            "Total Repayment (PKR)": [
+                result["total_a"],
+                result["total_b"]
             ]
-        })
+        }, index=[
+            result["bank_a"],
+            result["bank_b"]
+        ])
 
-        st.bar_chart(
-            bank_chart.set_index("Bank"),
-            use_container_width=True
+        st.bar_chart(comparison_chart)
+
+        difference = abs(
+            result["total_a"] - result["total_b"]
         )
 
-        if results["total_a"] < results["total_b"]:
+        if result["total_a"] < result["total_b"]:
+
             st.success(
-                f"{results['bank_a_name']} has the lower estimated total cost."
+                f"{result['bank_a']} has a lower estimated "
+                f"total cost by PKR {difference:,.2f}."
             )
 
-        elif results["total_b"] < results["total_a"]:
+        elif result["total_b"] < result["total_a"]:
+
             st.success(
-                f"{results['bank_b_name']} has the lower estimated total cost."
+                f"{result['bank_b']} has a lower estimated "
+                f"total cost by PKR {difference:,.2f}."
             )
 
         else:
-            st.info("Both banks have the same estimated total cost.")
+
+            st.info(
+                "Both banks have the same estimated total cost."
+            )
 
         st.caption(
-            "These are hypothetical estimates based on the entered rates "
-            "and fees. They are not verified bank offers."
+            "Academic comparison only. Rates and fees are "
+            "user-entered estimates, not verified bank offers. "
+            "Taxes, insurance and other charges are excluded."
         )
 
 
-# =========================================================
-# FOOTER
-# =========================================================
+# =====================================================
+# 18. FOOTER
+# =====================================================
 
-if selected_screen != "Welcome":
+st.divider()
 
-    st.markdown("---")
-
-    st.markdown("""
-    <div class="footer">
-        LOAN WISE | Smart Loan Analysis & Decision Intelligence
-        <br>
-        Financial Analytics Academic Project
-    </div>
-    """, unsafe_allow_html=True)
+st.caption(
+    "LOAN WISE | Financial Analytics System | "
+    "Academic Demonstration Project"
+)
