@@ -65,7 +65,42 @@ analyzer = LoanMathematicalAnalyzer()
 
 st.markdown("""
 <style>
+/* Application text visibility */
+.stApp {
+    color: #26364F !important;
+}
 
+.stApp p,
+.stApp label,
+.stApp li,
+.stApp h1,
+.stApp h2,
+.stApp h3 {
+    color: #26364F !important;
+}
+
+/* Metric numbers */
+[data-testid="stMetricValue"],
+[data-testid="stMetricValue"] * {
+    color: #173B78 !important;
+}
+
+[data-testid="stMetricLabel"],
+[data-testid="stMetricLabel"] * {
+    color: #64748B !important;
+}
+
+/* Input text */
+.stApp input,
+.stApp textarea {
+    color: #173B78 !important;
+    background-color: #FFFFFF !important;
+}
+
+/* Table text */
+[data-testid="stDataFrame"] {
+    color: #26364F !important;
+}
 /* MAIN APPLICATION */
 
 .stApp {
@@ -845,7 +880,7 @@ elif selected == "Amortization Schedule":
         trend.set_index("Month")
     )
 
-/* FIX APPLICATION TEXT VISIBILITY */
+
 
 .stApp,
 .stApp p,
